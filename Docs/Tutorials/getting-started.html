@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting Started &middot; T2G Documentation</title>
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Documentation</a><span class="sep">/</span>Getting Started
+  </nav>
+
+  <article>
+    <p class="eyebrow">Tutorial</p>
+    <h1>Getting Started</h1>
+    <p class="doc-meta">Status: draft &mdash; setup walkthrough</p>
+
+    <p>
+      This tutorial outlines the pieces you need in place before running the T2G prototype, and the order
+      to start them in.
+    </p>
+
+    <h2>What you need</h2>
+    <ul>
+      <li>The <strong>T2G Assistant</strong> Windows application.</li>
+      <li>The <strong>Unity project</strong> with the T2G execution plugin.</li>
+      <li>The <strong>Asset Library Service</strong> and its asset data.</li>
+      <li>A local model server &mdash; the experiments use <strong>LM Studio</strong>.</li>
+    </ul>
+
+    <h2>Start-up order</h2>
+    <ol>
+      <li>Build the asset database if it has not been generated yet (see <a href="rebuilding-assets.html">Rebuilding the Asset Database</a>).</li>
+      <li>Start the asset library service.</li>
+      <li>Load a model in LM Studio and start its local server.</li>
+      <li>Open the Unity project and enter play mode.</li>
+      <li>Launch the T2G Assistant and connect it to the running project.</li>
+    </ol>
+
+    <h2>Your first request</h2>
+    <p>
+      With everything running, describe what you want to build in plain language. The request is
+      interpreted into structured instructions, resolved against the asset library, and executed in the
+      engine &mdash; with the resulting state recorded in GameDesc.
+    </p>
+
+    <div class="note">
+      <p>
+        Exact commands, ports, and configuration values are not yet documented on this page. Treat the
+        start-up order above as the general shape of the workflow.
+      </p>
+    </div>
+
+    <h2>Next steps</h2>
+    <ul>
+      <li><a href="running-the-assistant.html">Running the Assistant</a></li>
+      <li><a href="../Documents/overview.html">Framework Overview</a></li>
+    </ul>
+  </article>
+
+  <footer class="page-footer">
+    <p><a href="../index.html">&larr; Back to documentation index</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

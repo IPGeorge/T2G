@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Framework Overview &middot; T2G Documentation</title>
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Documentation</a><span class="sep">/</span>Framework Overview
+  </nav>
+
+  <article>
+    <p class="eyebrow">Document</p>
+    <h1>Framework Overview</h1>
+    <p class="doc-meta">Status: draft &mdash; introductory material</p>
+
+    <p>
+      <strong>T2G (Text-to-Game)</strong> is an instruction-driven framework for LLM-assisted game
+      development. It aims to decouple semantic interpretation, game state management, and game engine
+      execution so that development workflows become more flexible, consistent, and reusable.
+    </p>
+
+    <h2>The problem</h2>
+    <p>
+      Directly connecting a language model to a game engine tends to tangle three very different
+      concerns: understanding what the developer meant, remembering what the game currently is, and
+      performing concrete engine operations. Because those concerns are mixed together, changing one
+      part &mdash; a different model, a different engine, a different asset set &mdash; ripples through
+      the whole pipeline.
+    </p>
+
+    <h2>The approach</h2>
+    <p>T2G separates the concerns with two intermediate representations:</p>
+    <ul>
+      <li>
+        <strong>Structured instructions</strong> &mdash; an engine-independent intermediate
+        representation between a user request and actual game engine operations.
+      </li>
+      <li>
+        <strong>GameDesc</strong> &mdash; a persistent representation of the evolving game state.
+      </li>
+    </ul>
+    <p>
+      A dedicated resolution mechanism connects semantic descriptions to game resources, while
+      engine-specific executors perform the operations and return execution results.
+    </p>
+
+    <h2>Goals</h2>
+    <ul>
+      <li><strong>LLM independence</strong> &mdash; different models or interpretation methods can be used without changing the execution pipeline.</li>
+      <li><strong>State continuity</strong> &mdash; persistent game representations support iterative development across sessions.</li>
+      <li><strong>Resource flexibility</strong> &mdash; semantic descriptions can be resolved to different game assets.</li>
+      <li><strong>Reusability and portability</strong> &mdash; structured descriptions and instructions can be reused for reconstruction and adaptation to other engines.</li>
+    </ul>
+
+    <div class="note">
+      <p>
+        This page is a starting point. Detailed walkthroughs of instructions, state updates, and
+        executor behaviour are still being written.
+      </p>
+    </div>
+
+    <h2>Where to go next</h2>
+    <p>
+      Read <a href="architecture.html">Architecture</a> for how the pieces fit together, or
+      <a href="../Tutorials/getting-started.html">Getting Started</a> to run the prototype.
+    </p>
+  </article>
+
+  <footer class="page-footer">
+    <p><a href="../index.html">&larr; Back to documentation index</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

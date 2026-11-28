@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset Library &middot; T2G Documentation</title>
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">Documentation</a><span class="sep">/</span>Asset Library
+  </nav>
+
+  <article>
+    <p class="eyebrow">Document</p>
+    <h1>Asset Library</h1>
+    <p class="doc-meta">Status: draft &mdash; service and resolution</p>
+
+    <p>
+      Instructions describe the game in semantic terms &mdash; a kind of object, a role, a style &mdash;
+      rather than naming concrete files. The asset library resolves those descriptions into the actual
+      resources used by the engine.
+    </p>
+
+    <h2>Resolution</h2>
+    <p>
+      A dedicated resolution mechanism sits between the structured instructions and execution. It queries
+      the library for assets matching a semantic description and supplies the selected resource to the
+      engine-specific executor.
+    </p>
+
+    <h2>Prototype service</h2>
+    <p>
+      The prototype uses a Python service backed by SQLite with semantic querying. Asset information is
+      kept in a data sheet, and the searchable database is generated from it.
+    </p>
+    <ul>
+      <li><code>BuildAssetsDB.bat</code> &mdash; generates the asset database from the data sheet.</li>
+      <li><code>StartService.bat</code> &mdash; starts the asset library service.</li>
+    </ul>
+
+    <h2>Adding assets</h2>
+    <p>
+      New assets can be registered by updating the data sheet and rebuilding the database. See
+      <a href="../Tutorials/rebuilding-assets.html">Rebuilding the Asset Database</a> for the steps.
+    </p>
+
+    <div class="note">
+      <p>
+        The library is a local, experimental setup rather than a production service. Query syntax and
+        the data sheet format will be documented in a later revision.
+      </p>
+    </div>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="architecture.html">Architecture</a> &mdash; where resolution sits in the pipeline.</li>
+      <li><a href="overview.html">Framework Overview</a> &mdash; resource flexibility as a design goal.</li>
+    </ul>
+  </article>
+
+  <footer class="page-footer">
+    <p><a href="../index.html">&larr; Back to documentation index</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
