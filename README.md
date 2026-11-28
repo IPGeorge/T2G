@@ -33,5 +33,5 @@ This repository contains the T2G prototype application, Unity project, and suppo
 | `/T2G_Assistant_project` | Unity project containing the T2G Assistant source code. |
 | `/AssetLibrary` | Game assets used to simulate an asset library for the experiments. |
 | `/AssetLibraryService` | Asset Library Service and asset data sheet containing information about available assets. Additional assets can be registered by updating the data sheet. Run `BuildAssetsDB.bat` to generate the asset database, then `StartService.bat` to start the service. |
-| `/Docs` | Documents, tutorials, demo videos, etc. |
+| `/docs` | Documentation site (open `docs/index.html` or browse the published site), demo videos, etc. |
 | `README.md` | This documentation file. |

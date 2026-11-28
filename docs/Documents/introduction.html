@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction &middot; T2FG Assistant Documentation</title>
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">T2FG Assistant Documentation</a><span class="sep">/</span>Introduction
+  </nav>
+
+  <article>
+    <h1>Introduction to T2G Assistant</h1>
+
+    <h2>Overview</h2>
+    <p>
+      T2G Assistant is an AI-assisted game development application based on the T2G (Text-to-Game)
+      framework. It enables users to create, modify, and manage game content through natural language,
+      structured game descriptions, and predefined commands.
+    </p>
+    <p>
+      Unlike approaches that directly connect large language models (LLMs) to game engines, T2G Assistant
+      introduces an intermediate layer that separates semantic interpretation, game state management, and
+      engine execution. User intentions are translated into structured instructions, resolved with the
+      required resources, and executed through engine-specific implementations.
+    </p>
+    <p>
+      This architecture allows users to focus on what they want to create rather than how to implement it
+      using engine-specific APIs and development tools.
+    </p>
+
+    <h2>How It Works</h2>
+    <p>T2G Assistant processes user requests through four main stages:</p>
+    <ol>
+      <li>
+        <strong>Interpretation</strong> &ndash; Translates user requests into structured T2G instructions
+        using command-based or LLM-based translators.
+      </li>
+      <li>
+        <strong>Resolution</strong> &ndash; Resolves semantic resource descriptions into concrete assets
+        through the Asset Library Service.
+      </li>
+      <li>
+        <strong>Execution</strong> &ndash; Sends resolved instructions to the game engine, where
+        corresponding executors perform the requested operations.
+      </li>
+      <li>
+        <strong>State Management</strong> &ndash; Maintains a persistent game representation (GameDesc)
+        based on execution results, providing context for subsequent development operations.
+      </li>
+    </ol>
+
+    <h2>Key Features</h2>
+    <ul>
+      <li><strong>Natural Language Development</strong> &ndash; Create and modify game content using natural language requests.</li>
+      <li><strong>Multiple Input Methods</strong> &ndash; Support natural language, predefined commands, and structured GameDesc input.</li>
+      <li><strong>Flexible LLM Integration</strong> &ndash; Support locally hosted language models through LM Studio and remote language models through the OpenAI API.</li>
+      <li><strong>Structured Instruction Protocol</strong> &ndash; Represent user intentions as explicit, traceable, and executable instructions.</li>
+      <li><strong>Semantic Asset Resolution</strong> &ndash; Retrieve appropriate game assets based on semantic descriptions.</li>
+      <li><strong>Persistent Game Representation</strong> &ndash; Maintain game structure and semantic information independently of conversation history.</li>
+      <li><strong>Incremental Game Development</strong> &ndash; Support continuous creation, modification, and querying of existing game content across development sessions.</li>
+      <li><strong>Game Content Reusability</strong> &ndash; Reconstruct previously developed game spaces from saved GameDesc files.</li>
+      <li><strong>Extensible Architecture</strong> &ndash; Support the integration of additional translators, instruction types, resource providers, and engine-specific executors.</li>
+    </ul>
+
+    <h2>Current Implementation</h2>
+    <p>
+      The current implementation of T2G Assistant uses Unity as its target game engine and consists of
+      three main components:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Component</th>
+            <th scope="col">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>T2G Assistant</td>
+            <td>A standalone application responsible for user interaction, interpretation, resolution, and game state management.</td>
+          </tr>
+          <tr>
+            <td>T2G Execution</td>
+            <td>A Unity-side plugin responsible for executing resolved T2G instructions and returning execution results.</td>
+          </tr>
+          <tr>
+            <td>Asset Library Service</td>
+            <td>A resource management service that provides semantic asset search and retrieval capabilities.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Although the current prototype is implemented using Unity, the underlying T2G framework is designed
+      to support different language models, resource providers, and game engines through replaceable
+      implementations.
+    </p>
+
+    <h2>Project Objective</h2>
+    <p>
+      T2G Assistant serves as a practical implementation and research prototype of the T2G framework. Its
+      objective is to explore a more sustainable approach to AI-assisted game development by reducing
+      dependencies between user intentions, AI technologies, and game engine implementations.
+    </p>
+    <p>
+      By separating these concerns, T2G aims to improve development accessibility, state continuity,
+      content reusability, and adaptability to evolving technologies.
+    </p>
+  </article>
+
+  <footer class="page-footer">
+    <p><a href="../index.html">&larr; Back to documentation index</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
