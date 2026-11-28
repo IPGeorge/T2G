@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Start &middot; T2FG Assistant Documentation</title>
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">T2FG Assistant Documentation</a><span class="sep">/</span>Quick Start
+  </nav>
+
+  <article>
+    <p class="eyebrow">Document</p>
+    <h1>Quick Start</h1>
+    <p class="doc-meta">Build a playable SpinBox scene from one prompt</p>
+
+    <p>
+      This walkthrough assumes <a href="installation.html">Installations and Setups</a> is complete.
+      You will build the <strong>SpinBox</strong> demo: a cube on a ground plane that rotates with the
+      left and right arrow keys.
+    </p>
+
+    <h2>1. Start the supporting services</h2>
+    <ol>
+      <li>Run <code>StartService.bat</code> in <code>AssetLibraryService/</code> and leave it running.</li>
+      <li>Load a model in LM Studio and start its local server on port 1234.</li>
+    </ol>
+
+    <h2>2. Open the Unity project</h2>
+    <p>
+      Open <code>T2G_Assistant_Project</code> and enter play mode. The adapter is now listening for
+      instructions.
+    </p>
+
+    <h2>3. Launch the assistant</h2>
+    <p>
+      Start <code>T2G_Assistant/T2G Assistant.exe</code>. Confirm that the model, the Unity project, and
+      the asset library paths in its settings point at your local copies.
+    </p>
+
+    <h2>4. Select the spin-box skill</h2>
+    <p>
+      Skills are Markdown recipes stored under <code>StreamingAssets/Skills/</code>. The
+      <code>spin-box</code> skill describes the full scene construction, so the model does not have to
+      infer it from scratch. Enable skills in the settings and select <code>spin-box</code>.
+    </p>
+
+    <h2>5. Describe the game</h2>
+    <p>For example:</p>
+    <pre><code>Create a SpinBox game where a cube rotates
+with the left and right arrow keys.</code></pre>
+    <p>The skill expands this into one instruction sequence with six operations:</p>
+    <ol>
+      <li><code>create_space</code> &mdash; a new space named <code>SpinBox</code>.</li>
+      <li><code>create_object</code> &mdash; <code>Camera</code> at <code>(0, 1, -3)</code>.</li>
+      <li><code>create_object</code> &mdash; <code>Ground</code> plane at the origin.</li>
+      <li><code>create_object</code> &mdash; <code>Box</code> cube at <code>(0, 0.5, 0)</code>.</li>
+      <li><code>create_object</code> &mdash; <code>Sun</code> directional light.</li>
+      <li><code>add_component</code> &mdash; attach <code>SpinController</code> to <code>Box</code>.</li>
+    </ol>
+    <p>
+      Each object is described semantically &mdash; <code>camera</code>, <code>plane</code>,
+      <code>cube</code>, <code>directional light</code> &mdash; and resolved to a real asset by the
+      library service. The controller is supplied inline as C# source, so no manual scripting is needed.
+    </p>
+
+    <h2>6. Run the scene</h2>
+    <p>
+      After execution, the Unity scene contains the new space and objects, and <code>SpinController</code>
+      is attached to the cube. Press the left and right arrow keys: the cube rotates at 90 degrees per
+      second and stops when both keys are released.
+    </p>
+
+    <h2>7. Keep going</h2>
+    <p>
+      The assistant records the result in GameDesc. Follow-up requests such as renaming the cube, changing
+      its position, or adding another object build on that state instead of starting over.
+    </p>
+
+    <div class="note">
+      <p>
+        If a request is ambiguous, the assistant may ask a clarifying question before producing
+        instructions. Answer in the chat and it will continue with the same sequence.
+      </p>
+    </div>
+
+    <h2>Next</h2>
+    <ul>
+      <li><a href="experiments.html">Experiments</a> &mdash; the larger demo scenarios, including re-creating ShootingRange from a saved GameDesc.</li>
+      <li><a href="../index.html#videos">Demo Videos</a> &mdash; watch the same workflow recorded.</li>
+    </ul>
+  </article>
+
+  <footer class="page-footer">
+    <p><a href="../index.html">&larr; Back to documentation index</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

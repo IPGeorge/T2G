@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>T2G Documentation</title>
+<title>T2FG Assistant Documentation</title>
 <link rel="stylesheet" href="assets/docs.css">
 </head>
 <body>
 <div class="wrap">
 
   <header class="site-header">
-    <p class="eyebrow">T2G Framework</p>
-    <h1>Documentation</h1>
+    <p class="eyebrow">Text-to-Game Framework</p>
+    <h1>T2FG Assistant Documentation</h1>
     <p class="lede">
-      Guides, references, and demo recordings for the Text-to-Game framework &mdash;
-      an instruction-driven approach to LLM-assisted game development.
+      Setup guides, workflow walkthroughs, and recorded demos for the T2FG Assistant &mdash;
+      the instruction-driven front end for building Unity games from natural language.
     </p>
   </header>
 
@@ -27,61 +27,31 @@
       </div>
       <ul class="cards">
         <li>
-          <a class="card-link" href="Documents/overview.html">
-            <span class="card-title">Framework Overview</span>
-            <span class="card-desc">What T2G is, the problem it addresses, and the goals behind the design.</span>
+          <a class="card-link" href="Documents/introduction.html">
+            <span class="card-title">Introduction</span>
+            <span class="card-desc">What the T2FG Assistant is, how the pieces fit together, and what it can build.</span>
             <span class="tag">Concept</span>
           </a>
         </li>
         <li>
-          <a class="card-link" href="Documents/architecture.html">
-            <span class="card-title">Architecture</span>
-            <span class="card-desc">Interpretation, game state, and execution &mdash; and the two boundaries between them.</span>
-            <span class="tag">Design</span>
+          <a class="card-link" href="Documents/installation.html">
+            <span class="card-title">Installations and Setups</span>
+            <span class="card-desc">Python services, the asset database, LM Studio, the Unity project, and assistant settings.</span>
+            <span class="tag">Setup</span>
           </a>
         </li>
         <li>
-          <a class="card-link" href="Documents/gamedesc.html">
-            <span class="card-title">GameDesc</span>
-            <span class="card-desc">The persistent representation of evolving game state and why it matters.</span>
-            <span class="tag">Concept</span>
-          </a>
-        </li>
-        <li>
-          <a class="card-link" href="Documents/asset-library.html">
-            <span class="card-title">Asset Library</span>
-            <span class="card-desc">Resolving semantic descriptions to concrete game resources.</span>
-            <span class="tag">Service</span>
-          </a>
-        </li>
-      </ul>
-    </section>
-
-    <section class="section" aria-labelledby="tutorials">
-      <div class="section-head">
-        <h2 id="tutorials">Tutorials</h2>
-        <span class="count">3 pages</span>
-      </div>
-      <ul class="cards">
-        <li>
-          <a class="card-link" href="Tutorials/getting-started.html">
-            <span class="card-title">Getting Started</span>
-            <span class="card-desc">Set up the local services and take a first run through the workflow.</span>
+          <a class="card-link" href="Documents/quick-start.html">
+            <span class="card-title">Quick Start</span>
+            <span class="card-desc">From a single prompt to a playable SpinBox scene in a few steps.</span>
             <span class="tag">Start here</span>
           </a>
         </li>
         <li>
-          <a class="card-link" href="Tutorials/running-the-assistant.html">
-            <span class="card-title">Running the Assistant</span>
-            <span class="card-desc">Launch the T2G Assistant and connect it to the Unity project.</span>
-            <span class="tag">Tutorial</span>
-          </a>
-        </li>
-        <li>
-          <a class="card-link" href="Tutorials/rebuilding-assets.html">
-            <span class="card-title">Rebuilding the Asset Database</span>
-            <span class="card-desc">Register new assets and regenerate the database used for semantic queries.</span>
-            <span class="tag">Tutorial</span>
+          <a class="card-link" href="Documents/experiments.html">
+            <span class="card-title">Experiments</span>
+            <span class="card-desc">The three experiment scenarios and how results are evaluated.</span>
+            <span class="tag">Research</span>
           </a>
         </li>
       </ul>
@@ -89,30 +59,61 @@
 
     <section class="section" aria-labelledby="videos">
       <div class="section-head">
-        <h2 id="videos">Demo videos</h2>
+        <h2 id="videos">Demo Videos</h2>
         <span class="count">3 recordings</span>
       </div>
-      <ul class="cards">
-        <li>
-          <a class="card-link" href="Intro-videos/Demo1.mp4">
-            <span class="card-title">Demo 1</span>
-            <span class="card-desc">Introductory walkthrough of the framework in action.</span>
-            <span class="tag">Video</span>
-          </a>
+
+      <ul class="demo-list">
+        <li class="demo">
+          <div class="demo-head">
+            <h3>Demo 1 &mdash; SpinBox from a Skill</h3>
+            <p>
+              Introduction and basic operations, creating a SpinBox demo game based on the provided skill.
+            </p>
+          </div>
+          <video controls preload="none" playsinline src="Intro-videos/Demo1.mp4">
+            Your browser does not support embedded video.
+            <a href="Intro-videos/Demo1.mp4">Download Demo 1</a>.
+          </video>
+          <div class="demo-foot">
+            <a href="Intro-videos/Demo1.mp4" target="_blank" rel="noopener">Open Demo 1 in a new tab</a>
+            <span>MP4 &middot; 72&nbsp;MB</span>
+          </div>
         </li>
-        <li>
-          <a class="card-link" href="Intro-videos/Demo2.mp4">
-            <span class="card-title">Demo 2</span>
-            <span class="card-desc">Extended scenario using structured instructions and the asset library.</span>
-            <span class="tag">Video</span>
-          </a>
+
+        <li class="demo">
+          <div class="demo-head">
+            <h3>Demo 2 &mdash; Re-creating ShootingRange</h3>
+            <p>
+              Starting the Asset Library service and re-creating the ShootingRange game from an existing
+              GameDesc <code>demo.json</code> file.
+            </p>
+          </div>
+          <video controls preload="none" playsinline src="Intro-videos/Demo2.mp4">
+            Your browser does not support embedded video.
+            <a href="Intro-videos/Demo2.mp4">Download Demo 2</a>.
+          </video>
+          <div class="demo-foot">
+            <a href="Intro-videos/Demo2.mp4" target="_blank" rel="noopener">Open Demo 2 in a new tab</a>
+            <span>MP4 &middot; 71&nbsp;MB</span>
+          </div>
         </li>
-        <li>
-          <a class="card-link" href="Intro-videos/Demo3.mp4">
-            <span class="card-title">Demo 3</span>
-            <span class="card-desc">Iterative development and game state continuity across a session.</span>
-            <span class="tag">Video</span>
-          </a>
+
+        <li class="demo">
+          <div class="demo-head">
+            <h3>Demo 3 &mdash; Semantic Query and Editing</h3>
+            <p>
+              Semantic query and editing abilities based on GameDesc.
+            </p>
+          </div>
+          <video controls preload="none" playsinline src="Intro-videos/Demo3.mp4">
+            Your browser does not support embedded video.
+            <a href="Intro-videos/Demo3.mp4">Download Demo 3</a>.
+          </video>
+          <div class="demo-foot">
+            <a href="Intro-videos/Demo3.mp4" target="_blank" rel="noopener">Open Demo 3 in a new tab</a>
+            <span>MP4 &middot; 65&nbsp;MB</span>
+          </div>
         </li>
       </ul>
     </section>
@@ -135,7 +136,7 @@
   </main>
 
   <footer class="page-footer">
-    <p>T2G (Text-to-Game) &mdash; prototype documentation. Pages marked as drafts are still being written.</p>
+    <p>T2FG Assistant documentation &mdash; T2G (Text-to-Game) prototype.</p>
   </footer>
 
 </div>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installations and Setups &middot; T2FG Assistant Documentation</title>
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">T2FG Assistant Documentation</a><span class="sep">/</span>Installations and Setups
+  </nav>
+
+  <article>
+    <p class="eyebrow">Document</p>
+    <h1>Installations and Setups</h1>
+    <p class="doc-meta">Prerequisites, services, and configuration</p>
+
+    <p>
+      The assistant depends on three local pieces: the Asset Library Service, a local language model
+      server, and a Unity project with the T2G adapter. Set them up in that order.
+    </p>
+
+    <h2>Prerequisites</h2>
+    <ul>
+      <li>Windows.</li>
+      <li><strong>Python 3</strong> with <code>pip</code>, for the asset library service.</li>
+      <li><strong>Unity 6000.0.2f1</strong> or compatible, for the project and adapter package.</li>
+      <li><strong>LM Studio</strong> (or another OpenAI-compatible local server) for the language model.</li>
+    </ul>
+
+    <h2>1. Asset Library Service</h2>
+    <p>
+      The service lives in <code>AssetLibraryService/</code>. Its Python dependencies are
+      <code>pandas</code>, <code>openpyxl</code>, and <code>sentence-transformers</code>.
+    </p>
+    <p>Install them once, from an elevated prompt:</p>
+    <pre><code>SetupEnv_RunAsAdmin.bat</code></pre>
+    <p>
+      That script upgrades <code>pip</code> and installs the packages above. The first database build
+      also downloads the <code>all-MiniLM-L6-v2</code> sentence-transformer model, so it needs network
+      access once.
+    </p>
+
+    <h2>2. Build the asset database</h2>
+    <p>
+      Asset metadata is kept in <code>AssetsDatabase.xlsx</code>, which must contain the columns
+      <code>name</code>, <code>description</code>, <code>type</code>, and <code>path</code>. Generate the
+      searchable SQLite database from it:
+    </p>
+    <pre><code>BuildAssetsDB.bat</code></pre>
+    <p>
+      This runs <code>build_assets_db.py</code>, embeds each asset name and description, and writes
+      <code>assets.db</code>. Re-run it whenever the spreadsheet changes.
+    </p>
+
+    <h2>3. Start the service</h2>
+    <pre><code>StartService.bat</code></pre>
+    <p>
+      This starts <code>service_api.py</code>, a Flask app listening on port <strong>5000</strong>. It
+      exposes one endpoint:
+    </p>
+    <pre><code>GET http://localhost:5000/search?q=&lt;query&gt;&amp;type=&lt;optional asset type&gt;</code></pre>
+    <p>
+      Results are returned as a ranked list of asset paths, best match first. The Unity adapter calls this
+      endpoint when it needs to resolve a semantic description.
+    </p>
+
+    <h2>4. Local model server</h2>
+    <p>
+      The assistant talks to an OpenAI-compatible endpoint at
+      <code>http://localhost:1234/v1/chat/completions</code>, which is LM Studio's default local server
+      address. Load a model, then start the server.
+    </p>
+    <p>Settings used in the experiments:</p>
+    <ul>
+      <li><strong>Quantization:</strong> Q4_K_M</li>
+      <li><strong>Thinking mode:</strong> disabled</li>
+      <li><strong>Temperature:</strong> 0.1&ndash;0.2</li>
+      <li><strong>Context length:</strong> 4,096&ndash;8,192 tokens</li>
+      <li><strong>Max output tokens:</strong> 512&ndash;1,024</li>
+      <li><strong>GPU offload:</strong> as much as fits in GPU memory</li>
+      <li><strong>Response format:</strong> <code>json_schema</code></li>
+    </ul>
+    <p>
+      Models used in the experiments include <code>qwen3.5-9b</code>,
+      <code>meta-llama-3-8b-instruct</code>, and <code>llama-3.2-3b-instruct</code>; smaller models such as
+      <code>qwen3-4B-Instruct-2507</code> respond faster. Accuracy depends heavily on the model, so test
+      before relying on one.
+    </p>
+
+    <h2>5. Unity project</h2>
+    <p>
+      Open <code>T2G_Assistant_Project</code> in Unity. The adapter package
+      <code>com.t2g.unityadapter</code> handles communication, instruction execution, and GameDesc
+      updates; it depends on <code>com.unity.transport</code> and
+      <code>com.unity.nuget.newtonsoft-json</code>. Enter play mode when you want the assistant to drive
+      the scene.
+    </p>
+
+    <h2>6. Assistant settings</h2>
+    <p>
+      The desktop application (<code>T2G_Assistant/T2G Assistant.exe</code>) reads its configuration from
+      its settings window. The fields that matter for setup:
+    </p>
+    <ul>
+      <li><code>UnityEditorPath</code> &mdash; the Unity editor executable.</li>
+      <li><code>T2G_UnityPluginPath</code> &mdash; the location of the adapter package.</li>
+      <li><code>AssetLibraryRootPath</code> &mdash; the asset library root, also used to load GameDesc templates.</li>
+      <li><code>DefaultUnityProject</code> &mdash; the project to open by default.</li>
+      <li><code>LLModel</code> &mdash; the model identifier sent to the local server.</li>
+      <li><code>EnableGameDesc</code>, <code>EnableGameDescTemplates</code>, <code>EnableSkills</code> &mdash; feature switches for state tracking, templates, and skills.</li>
+      <li><code>OpenAIAPIKey</code> &mdash; only needed if you use the OpenAI translator instead of a local model.</li>
+    </ul>
+
+    <h2>Where things are stored</h2>
+    <ul>
+      <li><strong>GameDesc files</strong> &mdash; <code>&lt;persistent data path&gt;/GameDesc/&lt;project name&gt;.json</code>.</li>
+      <li><strong>Skills</strong> &mdash; <code>StreamingAssets/Skills/&lt;skill name&gt;/SKILL.md</code>, discovered at start-up.</li>
+      <li><strong>System prompt</strong> &mdash; <code>StreamingAssets/T2GSystemPrompt.txt</code>.</li>
+    </ul>
+
+    <p>
+      With the service, the model server, and the Unity project running, continue with
+      <a href="quick-start.html">Quick Start</a>.
+    </p>
+  </article>
+
+  <footer class="page-footer">
+    <p><a href="../index.html">&larr; Back to documentation index</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

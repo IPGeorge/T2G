@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiments &middot; T2FG Assistant Documentation</title>
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">T2FG Assistant Documentation</a><span class="sep">/</span>Experiments
+  </nav>
+
+  <article>
+    <p class="eyebrow">Document</p>
+    <h1>Experiments</h1>
+    <p class="doc-meta">Scenarios, assets, and evaluation</p>
+
+    <p>
+      Three experiments exercise the framework at increasing levels of complexity: constructing a small
+      game from a skill, reconstructing a larger game from a saved GameDesc, and editing an existing game
+      through semantic queries.
+    </p>
+
+    <h2>Experiment environment</h2>
+    <p>
+      The asset library provides the resources the experiments resolve against:
+    </p>
+    <ul>
+      <li><strong>Packages</strong> &mdash; experiment Unity packages such as rifles, SWAT props, UI, and character variants in <code>AssetLibrary/Packages/Experiments</code>.</li>
+      <li><strong>Scripts</strong> &mdash; gameplay controllers including <code>PlayerSwatController</code>, <code>RifleController</code>, <code>TargetSpawner</code>, and <code>SpinController</code>.</li>
+      <li><strong>Sounds</strong> &mdash; audio used by the shooting-range scenario.</li>
+      <li><strong>GameDesc</strong> &mdash; saved project descriptions, including the ShootingRange <code>demo.json</code> used in Experiment 2.</li>
+    </ul>
+
+    <h2>Experiment 1 &mdash; SpinBox from a skill</h2>
+    <p>
+      A single prompt produces a complete, playable scene. The <code>spin-box</code> skill supplies the
+      construction recipe &mdash; space, camera, ground, cube, light, and the <code>SpinController</code>
+      script &mdash; so the model emits a deterministic six-instruction sequence rather than inventing
+      its own.
+    </p>
+    <p>
+      <strong>What it tests:</strong> skill following, semantic asset resolution for primitives, and
+      inline script attachment. Step-by-step instructions are in
+      <a href="quick-start.html">Quick Start</a>.
+    </p>
+
+    <h2>Experiment 2 &mdash; Re-creating ShootingRange</h2>
+    <p>
+      A previously developed shooting-range game is reconstructed from its saved GameDesc
+      (<code>demo.json</code>) instead of from the original conversation. The asset library service is
+      started first so that each described asset in the GameDesc can be resolved and re-imported.
+    </p>
+    <p>
+      <strong>What it tests:</strong> state continuity and regeneration. The saved description, not the
+      chat history, is the source of truth for what the game should contain.
+    </p>
+    <p>
+      To try it, make sure the service is running and <code>assets.db</code> is current, open the Unity
+      project, then ask the assistant to re-create the project from the saved GameDesc.
+    </p>
+
+    <h2>Experiment 3 &mdash; Semantic query and editing</h2>
+    <p>
+      With a game already built, requests can refer to objects by description rather than by exact name.
+      The assistant consults GameDesc to find the intended object, then produces edit instructions for it.
+    </p>
+    <p>
+      <strong>What it tests:</strong> resolving ambiguous references against state, and making targeted
+      edits without disturbing unrelated scene content.
+    </p>
+
+    <h2>Evaluation</h2>
+    <p>
+      The experiments compare models using the same system prompt, response envelope, and test inputs.
+      The representative inputs are:
+    </p>
+    <ul>
+      <li>Create a cube (single instruction).</li>
+      <li>Create ten balls (instruction sequence).</li>
+      <li>Attach the camera (clarification required).</li>
+      <li>Attach it to the player (completed reference).</li>
+      <li>Delete the object (resolve from GameDesc, or ask for clarification).</li>
+    </ul>
+    <p>For each model, the recorded measures are:</p>
+    <ul>
+      <li>Response time.</li>
+      <li>Valid JSON rate.</li>
+      <li>Correct response classification.</li>
+      <li>Instruction accuracy.</li>
+    </ul>
+    <p>
+      A smaller model is only an improvement if it stays reliable; latency alone is not enough.
+    </p>
+
+    <h2>Watch the recordings</h2>
+    <p>
+      Each experiment has a corresponding recording on the
+      <a href="../index.html#videos">documentation index</a>.
+    </p>
+
+    <div class="note">
+      <p>
+        The prototype is limited to Unity, and cross-engine portability has not been validated
+        experimentally. The instruction schema and executors target these scenarios rather than the full
+        range of game-development operations.
+      </p>
+    </div>
+  </article>
+
+  <footer class="page-footer">
+    <p><a href="../index.html">&larr; Back to documentation index</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
