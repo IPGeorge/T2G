@@ -89,7 +89,10 @@ namespace T2G.Assistant
                     GameDescManager.Instance.LoadGameDescTemplates();
                 }
 
-                gameDescContext = BuildGameDescContextMessage(currentGameDec, GameDescManager.Instance.CurrentSpace.Name, GameDescManager.Instance.GameDescJsonTemplates);
+                if (currentGameDec != null && GameDescManager.Instance.CurrentSpace != null)
+                {
+                    gameDescContext = BuildGameDescContextMessage(currentGameDec, GameDescManager.Instance.CurrentSpace.Name, GameDescManager.Instance.GameDescJsonTemplates);
+                }
             }
 
             var skillContent = Assistant.Instance.Settings.EnableSkills ? BuildSkillContent(userPrompt) : string.Empty;

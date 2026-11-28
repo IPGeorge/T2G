@@ -15,15 +15,15 @@ MonoBehaviour:
   botName: Assistant
   userName: George
   userMessageColor: {r: 1, g: 1, b: 1, a: 1}
-  botMessageColor: {r: 1, g: 1, b: 1, a: 1}
+  botMessageColor: {r: 0, g: 1, b: 1, a: 1}
   autoSaveHistory: 1
   autoSaveInterval: 300
-  UnityEditorPath: C:\Program Files\Unity\Hub\Editor\6000.0.50f1\Editor\Unity.exe
-  T2G_UnityPluginPath: C:\MyStuffs\BU\Projects\T2G Assistant\com.t2g.unityadapter
-  AssetLibraryRootPath: C:\MyStuffs\BU\Projects\ContentLibrary
-  DefaultUnityProject: C:\tmp\demo
-  EnableGameDesc: 0
+  UnityEditorPath: C:\Program Files\Unity\Hub\Editor\6000.5.0f1\Editor\Unity.exe
+  T2G_UnityPluginPath: C:\Projects\T2G\T2G_Assistant_Project\com.t2g.unityadapter
+  AssetLibraryRootPath: C:\Projects\T2G\AssetLibrary
+  DefaultUnityProject: c:\demo
+  EnableGameDesc: 1
   EnableGameDescTemplates: 0
-  EnableSkills: 0
+  EnableSkills: 1
   LLModel: qwen3.5-9b
   OpenAIAPIKey: 
