@@ -35,3 +35,7 @@ This repository contains the T2G prototype application, Unity project, and suppo
 | `/AssetLibraryService` | Asset Library Service and asset data sheet containing information about available assets. Additional assets can be registered by updating the data sheet. Run `BuildAssetsDB.bat` to generate the asset database, then `StartService.bat` to start the service. |
 | `/docs` | Documentation site (open `docs/index.html` or browse the published site), demo videos, etc. |
 | `README.md` | This documentation file. |
+
+## T2G Assistant Documentation: https://ipgeorge.github.io/T2G/index.html
+
+
