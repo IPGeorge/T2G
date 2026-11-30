@@ -19,20 +19,18 @@
     <p class="doc-meta">Scenarios, assets, and evaluation</p>
 
     <p>
-      Three experiments exercise the framework at increasing levels of complexity: constructing a small
-      game from a skill, reconstructing a larger game from a saved GameDesc, and editing an existing game
-      through semantic queries.
+      Four experiments exercise the framework at increasing levels of complexity: constructing a small
+      game from a skill, binding one semantic description to different concrete assets, retrieving and
+      modifying game state across sessions, and reconstructing saved spaces from a GameDesc.
     </p>
 
     <h2>Experiment environment</h2>
-    <p>
-      The asset library provides the resources the experiments resolve against:
-    </p>
+    <p>The asset library provides the resources the experiments resolve against:</p>
     <ul>
-      <li><strong>Packages</strong> &mdash; experiment Unity packages such as rifles, SWAT props, UI, and character variants in <code>AssetLibrary/Packages/Experiments</code>.</li>
+      <li><strong>Packages</strong> &mdash; experiment Unity packages such as rifles, SWAT props, UI, and black and blue SWAT character variants in <code>AssetLibrary/Packages/Experiments</code>.</li>
       <li><strong>Scripts</strong> &mdash; gameplay controllers including <code>PlayerSwatController</code>, <code>RifleController</code>, <code>TargetSpawner</code>, and <code>SpinController</code>.</li>
       <li><strong>Sounds</strong> &mdash; audio used by the shooting-range scenario.</li>
-      <li><strong>GameDesc</strong> &mdash; saved project descriptions, including the ShootingRange <code>demo.json</code> used in Experiment 2.</li>
+      <li><strong>GameDesc</strong> &mdash; saved project descriptions, including the ShootingRange <code>demo.json</code> used in Experiment 4.</li>
     </ul>
 
     <h2>Experiment 1 &mdash; SpinBox from a skill</h2>
@@ -48,32 +46,377 @@
       <a href="quick-start.html">Quick Start</a>.
     </p>
 
-    <h2>Experiment 2 &mdash; Re-creating ShootingRange</h2>
+    <figure class="figure">
+      <div class="figure-frame">
+        <img src="../assets/figures/fig3.png" alt="Unity editor showing the generated SpinBox scene: a hierarchy with Camera, Ground, Box and Sun, and the Box inspector with SpinController attached and Speed set to 90."
+             width="1982" height="1000" loading="lazy">
+      </div>
+      <figcaption>
+        <strong>Fig. 3.</strong> The generated SpinBox scene in Unity after execution, showing the object
+        hierarchy and the <code>SpinController</code> component attached to <code>Box</code> with a
+        rotation speed of 90.
+      </figcaption>
+    </figure>
+
+    <h2>Experiment 2 &mdash; Resource substitution</h2>
     <p>
-      A previously developed shooting-range game is reconstructed from its saved GameDesc
-      (<code>demo.json</code>) instead of from the original conversation. The asset library service is
-      started first so that each described asset in the GameDesc can be resolved and re-imported.
+      This experiment evaluates whether T2G can resolve the same semantic resource description into
+      different concrete game assets without modifying the original semantic instructions or
+      engine-specific execution implementation. While Experiment 1 examined how a skill guides
+      interpretation, this experiment focuses on resource independence through the Resolution stage.
     </p>
     <p>
-      <strong>What it tests:</strong> state continuity and regeneration. The saved description, not the
-      chat history, is the source of truth for what the game should contain.
+      Two SWAT character prefabs were prepared with identical character structures but different textures,
+      producing black and blue variants. Both were registered in the Asset Library Service with the same
+      semantic description, &ldquo;swat character,&rdquo; but different Unity package and prefab
+      references. The Resolution module randomly selected one of the matching resources for each
+      instruction.
     </p>
     <p>
-      To try it, make sure the service is running and <code>assets.db</code> is current, open the Unity
-      project, then ask the assistant to re-create the project from the saved GameDesc.
+      Six Raw Instructions were generated using the same <code>create_object</code> action and semantic
+      description, &ldquo;swat character.&rdquo; The instructions differed only in their identifiers, object
+      names (Swat1&ndash;Swat6), and positions, with the characters distributed along the X-axis from
+      &minus;5 to 5 at intervals of two units. None of the Raw Instructions contained concrete asset
+      references.
+    </p>
+    <p>
+      During Resolution, each Raw Instruction was enriched with the selected resource information,
+      changing its state from Raw to Resolved. The original action, semantic description, and parameters
+      were preserved, while the asset information was added. The Resolved Instructions were then passed to
+      T2G Execution, which imported the corresponding Unity packages and instantiated the selected
+      prefabs.
+    </p>
+    <p>Table III summarizes the two resource bindings and their execution results.</p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Table III. Resource substitution results</caption>
+        <thead>
+          <tr>
+            <th scope="col">Semantic description</th>
+            <th scope="col">Resolved resource</th>
+            <th scope="col">Created objects</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>swat character</code></td>
+            <td>Black SWAT prefab</td>
+            <td>3</td>
+          </tr>
+          <tr>
+            <td><code>swat character</code></td>
+            <td>Blue SWAT prefab</td>
+            <td>3</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      All six instructions were executed successfully, producing three black and three blue SWAT
+      characters, as shown in Fig. 4. Both resource variants were instantiated using the same Resolution
+      and T2G Execution implementations without modification.
     </p>
 
-    <h2>Experiment 3 &mdash; Semantic query and editing</h2>
+    <figure class="figure">
+      <div class="figure-frame">
+        <img src="../assets/figures/fig4.png" alt="Six SWAT characters standing in a line on a plain ground plane, receding into the distance, mixing black and blue uniform variants."
+             width="1012" height="426" loading="lazy">
+      </div>
+      <figcaption>
+        <strong>Fig. 4.</strong> Six SWAT characters instantiated through T2G resource resolution using the
+        same semantic description, showing three blue and three black variants selected from different
+        asset references.
+      </figcaption>
+    </figure>
+
     <p>
-      With a game already built, requests can refer to objects by description rather than by exact name.
-      The assistant consults GameDesc to find the intended object, then produces edit instructions for it.
-    </p>
-    <p>
-      <strong>What it tests:</strong> resolving ambiguous references against state, and making targeted
-      edits without disturbing unrelated scene content.
+      The results demonstrate that the same semantic resource description can be associated with different
+      concrete assets while preserving the original instruction structure. Resource selection and binding
+      are handled by Resolution, while package importing and prefab instantiation are performed by
+      Execution. The experiment therefore provides evidence that T2G separates semantic resource
+      descriptions from engine-specific resource references and execution operations, supporting
+      semantic&ndash;execution decoupling through resource substitution.
     </p>
 
-    <h2>Evaluation</h2>
+    <h2>Experiment 3 &mdash; Interpretation&ndash;state decoupling</h2>
+    <p>
+      This experiment evaluates interpretation&ndash;state decoupling: whether previously established
+      structural and semantic game information can be retrieved and used independently of LLM
+      conversational history and live engine connectivity. It covers structural retrieval, semantic
+      retrieval, and state-dependent modification, with an ablation study and a comparison against Claude
+      with Unity MCP.
+    </p>
+    <p>
+      The ShootingRange space contains a controllable SWAT character, a camera, a rifle, and construction
+      objects (Fig. 5). These attributes live in GameDesc alongside object names, components, properties,
+      and structural relationships: a role identifies an object&rsquo;s principal semantic function, while
+      tags describe additional characteristics (Table IV).
+    </p>
+
+    <figure class="figure">
+      <div class="figure-frame">
+        <img src="../assets/figures/fig5.png" alt="Unity scene of the ShootingRange with a SWAT character aiming a rifle between walls and block walls, alongside the hierarchy listing Ground, Sun, BlockWall1-3, posts, walls, Swat with Camera and Rifle, and bullets."
+             width="1458" height="570" loading="lazy">
+      </div>
+      <figcaption>
+        <strong>Fig. 5.</strong> ShootingRange scene in Unity and its object hierarchy, showing the SWAT
+        character, attached camera and rifle, bullets, walls, posts, and block walls.
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Table IV. Semantic roles and tags assigned to ShootingRange objects</caption>
+        <thead>
+          <tr>
+            <th scope="col">Object</th>
+            <th scope="col">Role</th>
+            <th scope="col">Tags</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Swat</td><td><code>player_character</code></td><td>controllable</td></tr>
+          <tr><td>Camera</td><td><code>player_view_camera</code></td><td>third_person</td></tr>
+          <tr><td>Rifle</td><td><code>weapon</code></td><td>weapon, shootable, player_weapon</td></tr>
+          <tr><td>BlockWall1</td><td><code>construction</code></td><td>range_construction, block_wall</td></tr>
+          <tr><td>BlockWall2</td><td><code>obstacle</code></td><td>cover, block_wall</td></tr>
+          <tr><td>BlockWall3</td><td><code>construction</code></td><td>range_construction, block_wall</td></tr>
+          <tr><td>Wall1</td><td><code>left_wall</code></td><td>construction</td></tr>
+          <tr><td>Wall3</td><td><code>left_wall</code></td><td>construction</td></tr>
+          <tr><td>Wall2</td><td><code>right_wall</code></td><td>&mdash;</td></tr>
+          <tr><td>Wall4</td><td><code>right_wall</code></td><td>&mdash;</td></tr>
+          <tr><td>LeftPost</td><td><code>left_wall</code></td><td>construction</td></tr>
+          <tr><td>RightPost</td><td><code>right_wall</code></td><td>&mdash;</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      The direct LLM-to-engine baseline receives equivalent semantic information in the initial session.
+      Its roles were also assigned through Unity&rsquo;s tagging mechanism, which allows one tag per
+      GameObject while GameDesc supports multiple roles and tags; the difference was kept for the
+      comparison.
+    </p>
+
+    <h3>Retrieval and modification tasks</h3>
+    <p>
+      Ten tasks cover the three categories (Table V). Retrieval succeeds when all expected objects are
+      identified and no unintended ones are included; modification succeeds when changes apply only to the
+      expected objects.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Table V. Structural and semantic state retrieval and modification tasks</caption>
+        <thead>
+          <tr>
+            <th scope="col">ID</th>
+            <th scope="col">Test aspect</th>
+            <th scope="col">Natural-language query or request</th>
+            <th scope="col">Expected objects</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group"><th colspan="4" scope="colgroup">Structural retrieval</th></tr>
+          <tr>
+            <td>T1</td><td>Hierarchical retrieval</td>
+            <td>What objects are attached to Swat?</td>
+            <td>Camera, Rifle</td>
+          </tr>
+          <tr>
+            <td>T2</td><td>Parent retrieval</td>
+            <td>Which object is the Rifle attached to?</td>
+            <td>Swat</td>
+          </tr>
+
+          <tr class="group"><th colspan="4" scope="colgroup">Semantic retrieval</th></tr>
+          <tr>
+            <td>T3</td><td>Role-based retrieval</td>
+            <td>Which objects have the role of obstacle?</td>
+            <td>BlockWall2</td>
+          </tr>
+          <tr>
+            <td>T4</td><td>Tag-based retrieval</td>
+            <td>Which objects are tagged as block_wall?</td>
+            <td>BlockWall1&ndash;3</td>
+          </tr>
+          <tr>
+            <td>T5</td><td>Semantic relationship</td>
+            <td>Which weapon is carried by the player character?</td>
+            <td>Rifle</td>
+          </tr>
+          <tr>
+            <td>T6</td><td>Semantic intersection</td>
+            <td>Which objects tagged as block_wall have the role of construction?</td>
+            <td>BlockWall1, BlockWall3</td>
+          </tr>
+          <tr>
+            <td>T7</td><td>Semantic exclusion</td>
+            <td>Which objects tagged as block_wall do not have the role of obstacle?</td>
+            <td>BlockWall1, BlockWall3</td>
+          </tr>
+          <tr>
+            <td>T8</td><td>Semantic union</td>
+            <td>Which objects have either the role of left_wall or right_wall?</td>
+            <td>Wall1&ndash;4, LeftPost, RightPost</td>
+          </tr>
+
+          <tr class="group"><th colspan="4" scope="colgroup">State-dependent modification</th></tr>
+          <tr>
+            <td>T9</td><td>Semantic attribute modification</td>
+            <td>Add the tag construction to all objects with the role of right_wall.</td>
+            <td>Wall2, Wall4, RightPost</td>
+          </tr>
+          <tr>
+            <td>T10</td><td>Semantic-driven property modification</td>
+            <td>Set the scale of all objects tagged as block_wall with the role of construction to (2, 2, 2).</td>
+            <td>BlockWall1, BlockWall3</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      All tasks were evaluated under current-session and new-session conditions; modification results are
+      verified against engine state or the persistent representation.
+    </p>
+
+    <h3>Ablation study</h3>
+    <p>
+      To isolate the contribution of persistent representation, two configurations were compared, with and
+      without GameDesc context for the interpretation module; all other components and LLM settings were
+      unchanged.
+    </p>
+    <p>
+      With GameDesc context, T2G identified the Swat&ndash;Rifle attachment, retrieved BlockWall1 and
+      BlockWall3 from their roles and tags, and applied the requested scale changes. Without it, T2G
+      produced instructions referencing nonexistent objects, which validation rejected (Fig. 6).
+    </p>
+
+    <figure class="figure">
+      <div class="figure-frame">
+        <img src="../assets/figures/fig6.png" alt="Side-by-side chat transcripts: with GameDesc context the assistant answers the attachment, tag and scale requests correctly; without GameDesc context it reports no matching objects and queues instructions for nonexistent objects."
+             width="1554" height="542" loading="lazy">
+      </div>
+      <figcaption>
+        <strong>Fig. 6.</strong> Comparison of T2G responses to structural retrieval, semantic retrieval,
+        and state-dependent modification requests: (a) with persistent GameDesc context and (b) without
+        GameDesc context.
+      </figcaption>
+    </figure>
+
+    <h3>External comparison</h3>
+    <p>
+      Claude with Unity MCP retrieved structure by inspecting the scene, but could not complete
+      compositional semantic retrieval or state-dependent modification, because the required attribute
+      combinations were unavailable through native tagging (Fig. 7).
+    </p>
+
+    <figure class="figure">
+      <div class="figure-frame">
+        <img src="../assets/figures/fig7.png" alt="Three Claude transcripts using Unity MCP: it lists Swat's components and children, reports no objects tagged block_wall, and declines to rescale objects, asking which target was meant."
+             width="2000" height="731" loading="lazy">
+      </div>
+      <figcaption>
+        <strong>Fig. 7.</strong> Responses from Claude with Unity MCP to the same requests presented in
+        Fig. 6: (a) structural relationship retrieval, (b) compositional semantic retrieval, and
+        (c) state-dependent modification.
+      </figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Table VI. Comparative results of structural and semantic state retrieval and modification</caption>
+        <thead>
+          <tr>
+            <th scope="col">Test</th>
+            <th scope="col">T2G (both sessions)</th>
+            <th scope="col">Claude + Unity MCP (both sessions)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>T1</td><td>Pass</td><td>Pass</td></tr>
+          <tr><td>T2</td><td>Pass</td><td>Pass</td></tr>
+          <tr><td>T3</td><td>Pass</td><td>Pass</td></tr>
+          <tr><td>T4</td><td>Pass</td><td>Fail</td></tr>
+          <tr><td>T5</td><td>Pass</td><td>Pass</td></tr>
+          <tr><td>T6</td><td>Pass</td><td>Fail</td></tr>
+          <tr><td>T7</td><td>Pass</td><td>Fail</td></tr>
+          <tr><td>T8</td><td>Pass</td><td>Pass</td></tr>
+          <tr><td>T9</td><td>Pass</td><td>Fail</td></tr>
+          <tr><td>T10</td><td>Pass</td><td>Fail</td></tr>
+          <tr><td><strong>Total passed</strong></td><td><strong>10/10</strong></td><td><strong>5/10</strong></td></tr>
+          <tr><td><strong>Success rate</strong></td><td><strong>100%</strong></td><td><strong>50%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="doc-meta">
+      Note: the results were identical under current-session and new-session conditions for each system.
+    </p>
+
+    <p>
+      T2G passed all ten tasks in both session conditions; Claude with Unity MCP passed five (Table VI).
+      The gap traces to the single-tag limitation, reflecting the underlying representation rather than
+      LLM reasoning.
+    </p>
+
+    <h3>Session and engine conditions</h3>
+    <p>
+      Both systems retained context in an active session, even with Unity disconnected. In a new session
+      with Unity connected, Claude recovered structure through engine inspection; with neither history nor
+      connectivity it could not, while T2G continued to retrieve structure and semantics from GameDesc
+      (Table VII).
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Table VII. Game context access under different session and engine conditions</caption>
+        <thead>
+          <tr>
+            <th scope="col">Test condition</th>
+            <th scope="col">T2G</th>
+            <th scope="col">Claude + Unity MCP</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Current session, Unity connected</td><td>Pass</td><td>Pass</td></tr>
+          <tr><td>Current session, Unity disconnected</td><td>Pass</td><td>Pass</td></tr>
+          <tr><td>New session, Unity connected</td><td>Pass</td><td>Context recoverable through Unity</td></tr>
+          <tr><td>New session, Unity disconnected</td><td>Pass</td><td>Fail</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>
+      GameDesc thus combines a structured representation of relationships, roles, and multiple tags with
+      persistence independent of conversation and connectivity.
+    </p>
+
+    <h2>Experiment 4 &mdash; Reconstruction from GameDesc</h2>
+    <p>
+      This experiment evaluates the reusability of the persistent game representation by reconstructing
+      previously developed game spaces from a saved GameDesc. The objective is to determine whether T2G can
+      reproduce game content without repeating the original natural-language requests or relying on
+      previous LLM interaction history.
+    </p>
+    <p>
+      The experiment uses the SpinBox and ShootingRange spaces constructed in the preceding experiments.
+      T2G provides a <code>create_from</code> instruction that loads a saved GameDesc, parses the selected
+      spaces into a sequence of instructions, and executes them sequentially through the existing
+      resolution and execution workflow. The following command was used to regenerate both spaces:
+    </p>
+    <pre class="prompt"><code>create from c:\GameDesc\demo.json spaces=SpinBox,ShootingRange</code></pre>
+    <p>
+      The command successfully regenerated both spaces in a single operation without requiring the LLM to
+      reinterpret the original requests. This demonstrates that GameDesc can serve as a reusable source
+      for game reconstruction through the existing instruction-based execution workflow. Together with
+      Experiment 3, the result shows that the persistent game representation supports both cross-session
+      information retrieval and subsequent game reconstruction.
+    </p>
+
+    <h2>Model evaluation</h2>
     <p>
       The experiments compare models using the same system prompt, response envelope, and test inputs.
       The representative inputs are:
@@ -98,7 +441,7 @@
 
     <h2>Watch the recordings</h2>
     <p>
-      Each experiment has a corresponding recording on the
+      The experiments have corresponding recordings on the
       <a href="../index.html#videos">documentation index</a>.
     </p>
 
