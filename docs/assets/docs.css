@@ -351,6 +351,11 @@ article tbody tr:hover {
   background: var(--surface-alt);
 }
 
+article pre.prompt {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .note {
   margin: 1.5rem 0;
   padding: 0.85rem 1rem;

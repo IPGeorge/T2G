@@ -1,0 +1,1064 @@
+{
+  "ProjectName": "demo",
+  "Title": "demo",
+  "Spaces": [
+    {
+      "Id": "aae1b633-b660-4557-b0db-c614537761af",
+      "Name": "MetaSpace",
+      "Properties": [],
+      "Components": [],
+      "Objects": {},
+      "Assets": {}
+    },
+    {
+      "Id": "b4b671dc-5ceb-4360-8ea5-062ac8249240",
+      "Name": "SpinBox",
+      "Properties": [],
+      "Components": [],
+      "Objects": {
+        "baf2514e-bd69-4592-af85-23c3e60328d9": {
+          "Id": "baf2514e-bd69-4592-af85-23c3e60328d9",
+          "Name": "Camera",
+          "Desc": "Create camera at (0,1,-3)",
+          "Tags": [],
+          "Roles": [],
+          "Relationships": [],
+          "Properties": [
+            {
+              "Name": "Position",
+              "Type": "Vector3",
+              "Value": "(0,1,-3)"
+            }
+          ],
+          "Assets": [
+            {
+              "AssetId": "2cbcc56d-cb0c-472f-ac6e-88af8caf7d41"
+            }
+          ],
+          "Components": []
+        },
+        "5a5fc653-2e97-4203-b7f8-dfb8a706ec84": {
+          "Id": "5a5fc653-2e97-4203-b7f8-dfb8a706ec84",
+          "Name": "Ground",
+          "Desc": "Create plane at (0,0,0)",
+          "Tags": [],
+          "Roles": [],
+          "Relationships": [],
+          "Properties": [
+            {
+              "Name": "Position",
+              "Type": "Vector3",
+              "Value": "(0,0,0)"
+            }
+          ],
+          "Assets": [
+            {
+              "AssetId": "d9f6a868-e786-4114-8388-5ec0ba95c71d"
+            }
+          ],
+          "Components": []
+        },
+        "89cf54cd-a165-45b6-bbc5-a60173f285d3": {
+          "Id": "89cf54cd-a165-45b6-bbc5-a60173f285d3",
+          "Name": "Box",
+          "Desc": "Create cube at (0,0.5,0)",
+          "Tags": [],
+          "Roles": [],
+          "Relationships": [],
+          "Properties": [
+            {
+              "Name": "Position",
+              "Type": "Vector3",
+              "Value": "(0,0.5,0)"
+            }
+          ],
+          "Assets": [
+            {
+              "AssetId": "2e48ea0d-a430-4bfd-9a76-911173ceca8a"
+            }
+          ],
+          "Components": [
+            {
+              "Type": "SpinController",
+              "SourceType": 0,
+              "Properties": [],
+              "Assets": [
+                {
+                  "AssetId": "4b65c3ef-e6d0-42c3-b44f-e7829febdbcf"
+                }
+              ],
+              "Description": "Attach SpinController to Box"
+            }
+          ]
+        },
+        "66d7c46f-fda0-4c34-9318-c1777b01a9c0": {
+          "Id": "66d7c46f-fda0-4c34-9318-c1777b01a9c0",
+          "Name": "Sun",
+          "Desc": "Create directional light",
+          "Tags": [],
+          "Roles": [],
+          "Relationships": [],
+          "Properties": [
+            {
+              "Name": "Position",
+              "Type": "Vector3",
+              "Value": "(0,0,0)"
+            }
+          ],
+          "Assets": [
+            {
+              "AssetId": "cf72644b-cf37-49e2-b480-a3dcb317b076"
+            }
+          ],
+          "Components": []
+        }
+      },
+      "Assets": {
+        "2cbcc56d-cb0c-472f-ac6e-88af8caf7d41": {
+          "Id": "2cbcc56d-cb0c-472f-ac6e-88af8caf7d41",
+          "Name": "camera",
+          "Source": "camera",
+          "ImportPath": "",
+          "LoadPath": "",
+          "Type": "Identifier"
+        },
+        "d9f6a868-e786-4114-8388-5ec0ba95c71d": {
+          "Id": "d9f6a868-e786-4114-8388-5ec0ba95c71d",
+          "Name": "plane",
+          "Source": "plane",
+          "ImportPath": "",
+          "LoadPath": "",
+          "Type": "Identifier"
+        },
+        "2e48ea0d-a430-4bfd-9a76-911173ceca8a": {
+          "Id": "2e48ea0d-a430-4bfd-9a76-911173ceca8a",
+          "Name": "cube",
+          "Source": "cube",
+          "ImportPath": "",
+          "LoadPath": "",
+          "Type": "Identifier"
+        },
+        "cf72644b-cf37-49e2-b480-a3dcb317b076": {
+          "Id": "cf72644b-cf37-49e2-b480-a3dcb317b076",
+          "Name": "directional light",
+          "Source": "directional light",
+          "ImportPath": "",
+          "LoadPath": "",
+          "Type": "Identifier"
+        },
+        "4b65c3ef-e6d0-42c3-b44f-e7829febdbcf": {
+          "Id": "4b65c3ef-e6d0-42c3-b44f-e7829febdbcf",
+          "Name": "SpinController",
+          "Source": "using UnityEngine;\n\npublic class SpinController : MonoBehaviour\n{\n    public float Speed = 90.0f;\n    private float multiplier;\n\n    void Update()\n    {\n        if (Input.GetKey(KeyCode.RightArrow))\n            multiplier = -1.0f;\n        else if (Input.GetKey(KeyCode.LeftArrow))\n            multiplier = 1.0f;\n        else\n            multiplier = 0.0f;\n        transform.Rotate(Vector3.up, Speed * Time.deltaTime * multiplier);\n    }\n}",
+          "ImportPath": "Scripts/SpinController.cs",
+          "LoadPath": "",
+          "Type": "Script"
+        }
+      }
+    },
+    {
+      "Id": "490f5ddc-e676-4f6c-9d7d-b76bcf0dc51f",
+      "Name": "ShootingRange",
+      "Properties": [],
+      "Components": [],
+      "Objects": {
+        "6706821c-acce-49d8-bdb5-6a06f2fde9ab": {
+          "Id": "6706821c-acce-49d8-bdb5-6a06f2fde9ab",
+          "Name": "Camera",
+          "Desc": "perspective camera",
+          "Tags": [],
+          "Roles": [],
+          "Relationships": [
+            {
+              "Type": "attached_to",
+              "Target": "dfc5495f-598c-4cc3-8313-bb7e3a1fbf14",
+              "Slot": ""
+            }
+          ],
+          "Properties": [
+            {
+              "Name": "localPosition",
+              "Type": "Vector3",
+              "Value": "(0,3,-4)"
+            },
+            {
+              "Name": "localRotation",
+              "Type": "Vector3",
+              "Value": "(10,0,0)"
+            },
+            {
+              "Name": "localScale",
+              "Type": "float3",
+              "Value": "(1, 1, 1)"
+            }
+          ],
+          "Assets": [
+            {
+              "AssetId": "6ee76330-ef25-493a-b6bb-2a7dd1f61d55"
+            }
+          ],
+          "Components": []
+        },
+        "1e0c7e5b-3ac4-42bb-9869-91054da897d1": {
+          "Id": "1e0c7e5b-3ac4-42bb-9869-91054da897d1",
+          "Name": "Ground",
+          "Desc": "plane ground",
+          "Tags": [],
+          "Roles": [],
+          "Relationships": [],
+          "Properties": [
+            {
+              "Name": "Position",
+              "Type": "Vector3",
+              "Value": "(0,0,0)"
+            },
+            {
+              "Name": "Scale",
+              "Type": "Vector3",
+              "Value": "(5,1,10)"
+            }
+          ],
+          "Assets": [
+            {
+              "AssetId": "a9c1e211-8311-4124-a0e9-cbc88a745781"
+            }
+          ],
+          "Components": []
+        },
+        "abf1476a-1d61-46db-a7fe-142daa62d2d1": {
+          "Id": "abf1476a-1d61-46db-a7fe-142daa62d2d1",
+          "Name": "Sun",
+          "Desc": "directional light",
+          "Tags": [],
+          "Roles": [],
+          "Relationships": [],
+          "Properties": [
+            {
+              "Name": "Position",
+              "Type": "Vector3",
+              "Value": "(0,0,0)"
+            }
+          ],
+          "Assets": [
+            {
+              "AssetId": "359ace97-5b7b-454f-9ec5-e849296e706a"
+            }
+          ],
+          "Components": []
+        },
+        "8b5aac68-a82e-4f48-a7b8-2e89995dbcbe": {
+          "Id": "8b5aac68-a82e-4f48-a7b8-2e89995dbcbe",
+          "Name": "LeftPost",
+          "Desc": "wall post",
+          "Tags": [],
+          "Roles": [],
+          "Relationships": [],
+          "Properties": [
+            {
+              "Name": "Position",
+              "Type": "Vector3",
+              "Value": "(-4,0,0)"
+            }
+          ],
+          "Assets": [
+            {
+              "AssetId": "edd42533-7fef-4781-957c-cfa794838ed4"
+            }
+          ],
+          "Components": []
+        },
+        "31a48cdf-0b75-4723-bfa0-bd90909789cd": {
+          "Id": "31a48cdf-0b75-4723-bfa0-bd90909789cd",
+          "Name": "Right Post",
+          "Desc": "wall post",
+          "Tags": [],
+          "Roles": [],
+          "Relationships": [],
+          "Properties": [
+            {
+              "Name": "Position",
+              "Type": "Vector3",
+              "Value": "(4,0,0)"
+            }
+          ],
+          "Assets": [
+            {
+              "AssetId": "edd42533-7fef-4781-957c-cfa794838ed4"
+            }
+          ],
+          "Components": []
+        },
+        "9f492184-ec42-4b7f-b51d-66de1b574839": {
+          "Id": "9f492184-ec42-4b7f-b51d-66de1b574839",
+          "Name": "Wall1",
+          "Desc": "wall",
+          "Tags": [],
+          "Roles": [],
+          "Relationships": [],
+          "Properties": [
+            {
+              "Name": "Position",
+              "Type": "Vector3",
+              "Value": "(-4,0,0)"
+            },
+            {
+              "Name": "Rotation",
+              "Type": "Vector3",
+              "Value": "(0,90,0)"
+            }
+          ],
+          "Assets": [
+            {
+              "AssetId": "984b9526-5cb3-4bdf-ab41-298257c279eb"
+            }
+          ],
+          "Components": []
+        },
+        "c8c05514-3d54-4246-a1f5-29c76c82b403": {
+          "Id": "c8c05514-3d54-4246-a1f5-29c76c82b403",
+          "Name": "Wall2",
+          "Desc": "wall",
+          "Tags": [],
+          "Roles": [],
+          "Relationships": [],
+          "Properties": [
+            {
+              "Name": "Position",
+              "Type": "Vector3",
+              "Value": "(4,0,0)"
+            },
+            {
+              "Name": "Rotation",
+              "Type": "Vector3",
+              "Value": "(0,90,0)"
+            }
+          ],
+          "Assets": [
+            {
+              "AssetId": "984b9526-5cb3-4bdf-ab41-298257c279eb"
+            }
+          ],
+          "Components": []
+        },
+        "371e50f5-1f70-4c61-b857-a010dbc825d6": {
+          "Id": "371e50f5-1f70-4c61-b857-a010dbc825d6",
+          "Name": "Wall3",
+          "Desc": "wall",
+          "Tags": [],
+          "Roles": [],
+          "Relationships": [],
+          "Properties": [
+            {
+              "Name": "Position",
+              "Type": "Vector3",
+              "Value": "(-4,0,2)"
+            },
+            {
+              "Name": "Rotation",
+              "Type": "Vector3",
+              "Value": "(0,90,0)"
+            }
+          ],
+          "Assets": [
+            {
+              "AssetId": "984b9526-5cb3-4bdf-ab41-298257c279eb"
+            }
+          ],
+          "Components": []
+        },
+        "303785eb-c57b-46c6-b55f-74e275bfb085": {
+          "Id": "303785eb-c57b-46c6-b55f-74e275bfb085",
+          "Name": "Wall4",
+          "Desc": "wall",
+          "Tags": [],
+          "Roles": [],
+          "Relationships": [],
+          "Properties": [
+            {
+              "Name": "Position",
+              "Type": "Vector3",
+              "Value": "(4,0,2)"
+            },
+            {
+              "Name": "Rotation",
+              "Type": "Vector3",
+              "Value": "(0,90,0)"
+            }
+          ],
+          "Assets": [
+            {
+              "AssetId": "984b9526-5cb3-4bdf-ab41-298257c279eb"
+            }
+          ],
+          "Components": []
+        },
+        "dfc5495f-598c-4cc3-8313-bb7e3a1fbf14": {
+          "Id": "dfc5495f-598c-4cc3-8313-bb7e3a1fbf14",
+          "Name": "Swat",
+          "Desc": "swat character",
+          "Tags": [],
+          "Roles": [],
+          "Relationships": [],
+          "Properties": [
+            {
+              "Name": "Position",
+              "Type": "Vector3",
+              "Value": "(0,0,0)"
+            }
+          ],
+          "Assets": [
+            {
+              "AssetId": "11573ba9-e626-4ca4-85ed-213d8d4adfc3"
+            }
+          ],
+          "Components": [
+            {
+              "Type": "PlayerSwatController",
+              "SourceType": 0,
+              "Properties": [],
+              "Assets": [
+                {
+                  "AssetId": "2f9e30fd-dbe4-4f7b-9050-0d553cb3ea66"
+                }
+              ],
+              "Description": "swat controller script"
+            }
+          ]
+        },
+        "65432bba-e48a-406b-8bc5-08a7a83a8624": {
+          "Id": "65432bba-e48a-406b-8bc5-08a7a83a8624",
+          "Name": "BlockWall1",
+          "Desc": "block wall",
+          "Tags": [],
+          "Roles": [],
+          "Relationships": [],
+          "Properties": [
+            {
+              "Name": "Position",
+              "Type": "Vector3",
+              "Value": "(-2.5,0,1)"
+            }
+          ],
+          "Assets": [
+            {
+              "AssetId": "5c0efe3a-b4ef-4b78-9d66-6d024e3b838d"
+            }
+          ],
+          "Components": []
+        },
+        "b948d618-3993-4eed-8af6-938007452149": {
+          "Id": "b948d618-3993-4eed-8af6-938007452149",
+          "Name": "BlockWall2",
+          "Desc": "block wall",
+          "Tags": [],
+          "Roles": [],
+          "Relationships": [],
+          "Properties": [
+            {
+              "Name": "Position",
+              "Type": "Vector3",
+              "Value": "(0,0,1)"
+            }
+          ],
+          "Assets": [
+            {
+              "AssetId": "5c0efe3a-b4ef-4b78-9d66-6d024e3b838d"
+            }
+          ],
+          "Components": []
+        },
+        "1ee07f76-e646-4c34-bf1e-3391472b169c": {
+          "Id": "1ee07f76-e646-4c34-bf1e-3391472b169c",
+          "Name": "BlockWall3",
+          "Desc": "block wall",
+          "Tags": [],
+          "Roles": [],
+          "Relationships": [],
+          "Properties": [
+            {
+              "Name": "Position",
+              "Type": "Vector3",
+              "Value": "(2.5,0,1)"
+            }
+          ],
+          "Assets": [
+            {
+              "AssetId": "5c0efe3a-b4ef-4b78-9d66-6d024e3b838d"
+            }
+          ],
+          "Components": []
+        },
+        "cc4cd88f-ab6e-4670-a28c-3c1399510254": {
+          "Id": "cc4cd88f-ab6e-4670-a28c-3c1399510254",
+          "Name": "Rifle",
+          "Desc": "M4 rifle",
+          "Tags": [],
+          "Roles": [],
+          "Relationships": [
+            {
+              "Type": "attached_to",
+              "Target": "dfc5495f-598c-4cc3-8313-bb7e3a1fbf14",
+              "Slot": "GunSocket"
+            }
+          ],
+          "Properties": [
+            {
+              "Name": "localPosition",
+              "Type": "float3",
+              "Value": "(0, 0, 0)"
+            },
+            {
+              "Name": "localRotation",
+              "Type": "float3",
+              "Value": "(0, 0, 0)"
+            },
+            {
+              "Name": "localScale",
+              "Type": "float3",
+              "Value": "(1, 1, 1)"
+            }
+          ],
+          "Assets": [
+            {
+              "AssetId": "2bb24ded-b07a-4633-83a1-3bba8a472a2d"
+            }
+          ],
+          "Components": [
+            {
+              "Type": "RifleController",
+              "SourceType": 0,
+              "Properties": [],
+              "Assets": [
+                {
+                  "AssetId": "2dcdb71d-8221-496e-8cf9-abf222db790b"
+                }
+              ],
+              "Description": "rifle controller script"
+            }
+          ]
+        },
+        "e9c29e43-30a9-4d0b-80a2-8bdaf7c75c04": {
+          "Id": "e9c29e43-30a9-4d0b-80a2-8bdaf7c75c04",
+          "Name": "Bullet1",
+          "Desc": "sphere",
+          "Tags": [],
+          "Roles": [],
+          "Relationships": [
+            {
+              "Type": "attached_to",
+              "Target": "cc4cd88f-ab6e-4670-a28c-3c1399510254",
+              "Slot": ""
+            }
+          ],
+          "Properties": [
+            {
+              "Name": "localPosition",
+              "Type": "Vector3",
+              "Value": "(0,0,0)"
+            },
+            {
+              "Name": "localRotation",
+              "Type": "float3",
+              "Value": "(84.58401, 90.00008, 270)"
+            },
+            {
+              "Name": "localScale",
+              "Type": "Vector3",
+              "Value": "(0.15,0.15,0.15)"
+            }
+          ],
+          "Assets": [
+            {
+              "AssetId": "17994232-f235-4a4c-a477-2bc12cc53848"
+            }
+          ],
+          "Components": []
+        },
+        "cb49dea2-08de-45bb-8851-73f844c1b844": {
+          "Id": "cb49dea2-08de-45bb-8851-73f844c1b844",
+          "Name": "Bullet2",
+          "Desc": "sphere",
+          "Tags": [],
+          "Roles": [],
+          "Relationships": [
+            {
+              "Type": "attached_to",
+              "Target": "cc4cd88f-ab6e-4670-a28c-3c1399510254",
+              "Slot": ""
+            }
+          ],
+          "Properties": [
+            {
+              "Name": "localPosition",
+              "Type": "Vector3",
+              "Value": "(0,0,0)"
+            },
+            {
+              "Name": "localRotation",
+              "Type": "float3",
+              "Value": "(84.58401, 90.00008, 270)"
+            },
+            {
+              "Name": "localScale",
+              "Type": "Vector3",
+              "Value": "(0.15,0.15,0.15)"
+            }
+          ],
+          "Assets": [
+            {
+              "AssetId": "17994232-f235-4a4c-a477-2bc12cc53848"
+            }
+          ],
+          "Components": []
+        },
+        "e28c1a46-e739-4ae9-a613-d86ddea91aa7": {
+          "Id": "e28c1a46-e739-4ae9-a613-d86ddea91aa7",
+          "Name": "Bullet3",
+          "Desc": "sphere",
+          "Tags": [],
+          "Roles": [],
+          "Relationships": [
+            {
+              "Type": "attached_to",
+              "Target": "cc4cd88f-ab6e-4670-a28c-3c1399510254",
+              "Slot": ""
+            }
+          ],
+          "Properties": [
+            {
+              "Name": "localPosition",
+              "Type": "Vector3",
+              "Value": "(0,0,0)"
+            },
+            {
+              "Name": "localRotation",
+              "Type": "float3",
+              "Value": "(84.58401, 90.00008, 270)"
+            },
+            {
+              "Name": "localScale",
+              "Type": "Vector3",
+              "Value": "(0.15,0.15,0.15)"
+            }
+          ],
+          "Assets": [
+            {
+              "AssetId": "17994232-f235-4a4c-a477-2bc12cc53848"
+            }
+          ],
+          "Components": []
+        }
+      },
+      "Assets": {
+        "6ee76330-ef25-493a-b6bb-2a7dd1f61d55": {
+          "Id": "6ee76330-ef25-493a-b6bb-2a7dd1f61d55",
+          "Name": "perspective camera",
+          "Source": "perspective camera",
+          "ImportPath": "",
+          "LoadPath": "",
+          "Type": "Identifier"
+        },
+        "a9c1e211-8311-4124-a0e9-cbc88a745781": {
+          "Id": "a9c1e211-8311-4124-a0e9-cbc88a745781",
+          "Name": "plane ground",
+          "Source": "plane ground",
+          "ImportPath": "",
+          "LoadPath": "",
+          "Type": "Identifier"
+        },
+        "359ace97-5b7b-454f-9ec5-e849296e706a": {
+          "Id": "359ace97-5b7b-454f-9ec5-e849296e706a",
+          "Name": "directional light",
+          "Source": "directional light",
+          "ImportPath": "",
+          "LoadPath": "",
+          "Type": "Identifier"
+        },
+        "edd42533-7fef-4781-957c-cfa794838ed4": {
+          "Id": "edd42533-7fef-4781-957c-cfa794838ed4",
+          "Name": "wall post",
+          "Source": "Packages/Experiments/SwatProps.unitypackage,Prefabs/SwatProps/BaseWall_Post.prefab",
+          "ImportPath": "Packages/Experiments/SwatProps.unitypackage,Prefabs/SwatProps/BaseWall_Post.prefab",
+          "LoadPath": "",
+          "Type": "SourceAsset"
+        },
+        "984b9526-5cb3-4bdf-ab41-298257c279eb": {
+          "Id": "984b9526-5cb3-4bdf-ab41-298257c279eb",
+          "Name": "wall",
+          "Source": "Packages/Experiments/SwatProps.unitypackage,Prefabs/SwatProps/BaseWall.prefab",
+          "ImportPath": "Packages/Experiments/SwatProps.unitypackage,Prefabs/SwatProps/BaseWall.prefab",
+          "LoadPath": "",
+          "Type": "SourceAsset"
+        },
+        "11573ba9-e626-4ca4-85ed-213d8d4adfc3": {
+          "Id": "11573ba9-e626-4ca4-85ed-213d8d4adfc3",
+          "Name": "swat character",
+          "Source": "Packages/Experiments/Swat_blue.unitypackage,Prefabs/SwatBlue/Swat.prefab",
+          "ImportPath": "Packages/Experiments/Swat_blue.unitypackage,Prefabs/SwatBlue/Swat.prefab",
+          "LoadPath": "",
+          "Type": "SourceAsset"
+        },
+        "5c0efe3a-b4ef-4b78-9d66-6d024e3b838d": {
+          "Id": "5c0efe3a-b4ef-4b78-9d66-6d024e3b838d",
+          "Name": "block wall",
+          "Source": "Packages/Experiments/SwatProps.unitypackage,Prefabs/SwatProps/BlockWall.prefab",
+          "ImportPath": "Packages/Experiments/SwatProps.unitypackage,Prefabs/SwatProps/BlockWall.prefab",
+          "LoadPath": "",
+          "Type": "SourceAsset"
+        },
+        "2bb24ded-b07a-4633-83a1-3bba8a472a2d": {
+          "Id": "2bb24ded-b07a-4633-83a1-3bba8a472a2d",
+          "Name": "M4 rifle",
+          "Source": "Packages/Experiments/M4_Rifle.unitypackage,Prefabs/SwatGuns/M4_Rifle/M4_Rifle.prefab",
+          "ImportPath": "Packages/Experiments/M4_Rifle.unitypackage,Prefabs/SwatGuns/M4_Rifle/M4_Rifle.prefab",
+          "LoadPath": "",
+          "Type": "SourceAsset"
+        },
+        "17994232-f235-4a4c-a477-2bc12cc53848": {
+          "Id": "17994232-f235-4a4c-a477-2bc12cc53848",
+          "Name": "sphere",
+          "Source": "sphere",
+          "ImportPath": "",
+          "LoadPath": "",
+          "Type": "Identifier"
+        },
+        "2f9e30fd-dbe4-4f7b-9050-0d553cb3ea66": {
+          "Id": "2f9e30fd-dbe4-4f7b-9050-0d553cb3ea66",
+          "Name": "swat controller script",
+          "Source": "Scripts/Experiments/PlayerSwatController.cs,Scripts/Experiments/RifleController.cs",
+          "ImportPath": "Scripts/Experiments/PlayerSwatController.cs,Scripts/Experiments/RifleController.cs",
+          "LoadPath": "",
+          "Type": "SourceAsset"
+        },
+        "2dcdb71d-8221-496e-8cf9-abf222db790b": {
+          "Id": "2dcdb71d-8221-496e-8cf9-abf222db790b",
+          "Name": "rifle controller script",
+          "Source": "Scripts/Experiments/RifleController.cs",
+          "ImportPath": "Scripts/Experiments/RifleController.cs",
+          "LoadPath": "",
+          "Type": "SourceAsset"
+        }
+      }
+    }
+  ],
+  "InstructionHistory": [
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_space\",\"parameters\":[{\"name\":\"SpaceName\",\"type\":\"String\",\"value\":\"SpinBox\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000002\",\"type\":0,\"desc\":\"Create SpinBox space\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000002\",\"Succeeded\":true,\"Message\":\"Entered SpinBox space.\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-16T19:26:10.2910815Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_object\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Camera\"},{\"name\":\"Position\",\"type\":\"Vector3\",\"value\":\"(0,1,-3)\"}],\"assets\":[{\"desc\":\"camera\",\"type\":1,\"source\":\"camera\"}],\"dependsOn\":[],\"id\":\"I00000003\",\"type\":0,\"desc\":\"Create camera at (0,1,-3)\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000003\",\"Succeeded\":true,\"Message\":\"Camera was created.\",\"Results\":[{\"name\":\"ObjectId\",\"type\":\"String\",\"value\":\"baf2514e-bd69-4592-af85-23c3e60328d9\"}]}",
+      "ExecutedUtc": "2026-11-16T19:26:10.7634776Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_object\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Ground\"},{\"name\":\"Position\",\"type\":\"Vector3\",\"value\":\"(0,0,0)\"}],\"assets\":[{\"desc\":\"plane\",\"type\":1,\"source\":\"plane\"}],\"dependsOn\":[],\"id\":\"I00000004\",\"type\":0,\"desc\":\"Create plane at (0,0,0)\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000004\",\"Succeeded\":true,\"Message\":\"Ground was created.\",\"Results\":[{\"name\":\"ObjectId\",\"type\":\"String\",\"value\":\"5a5fc653-2e97-4203-b7f8-dfb8a706ec84\"}]}",
+      "ExecutedUtc": "2026-11-16T19:26:11.1078698Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_object\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Box\"},{\"name\":\"Position\",\"type\":\"Vector3\",\"value\":\"(0,0.5,0)\"}],\"assets\":[{\"desc\":\"cube\",\"type\":1,\"source\":\"cube\"}],\"dependsOn\":[],\"id\":\"I00000005\",\"type\":0,\"desc\":\"Create cube at (0,0.5,0)\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000005\",\"Succeeded\":true,\"Message\":\"Box was created.\",\"Results\":[{\"name\":\"ObjectId\",\"type\":\"String\",\"value\":\"89cf54cd-a165-45b6-bbc5-a60173f285d3\"}]}",
+      "ExecutedUtc": "2026-11-16T19:26:11.4334453Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_object\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Sun\"},{\"name\":\"Position\",\"type\":\"Vector3\",\"value\":\"(0,0,0)\"}],\"assets\":[{\"desc\":\"directional light\",\"type\":1,\"source\":\"directional light\"}],\"dependsOn\":[],\"id\":\"I00000006\",\"type\":0,\"desc\":\"Create directional light\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000006\",\"Succeeded\":true,\"Message\":\"Sun was created.\",\"Results\":[{\"name\":\"ObjectId\",\"type\":\"String\",\"value\":\"66d7c46f-fda0-4c34-9318-c1777b01a9c0\"}]}",
+      "ExecutedUtc": "2026-11-16T19:26:11.8554591Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"add_component\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Box\"}],\"assets\":[{\"desc\":\"SpinController\",\"type\":3,\"source\":\"using UnityEngine;\\n\\npublic class SpinController : MonoBehaviour\\n{\\n    public float Speed = 90.0f;\\n    private float multiplier;\\n\\n    void Update()\\n    {\\n        if (Input.GetKey(KeyCode.RightArrow))\\n            multiplier = -1.0f;\\n        else if (Input.GetKey(KeyCode.LeftArrow))\\n            multiplier = 1.0f;\\n        else\\n            multiplier = 0.0f;\\n        transform.Rotate(Vector3.up, Speed * Time.deltaTime * multiplier);\\n    }\\n}\"}],\"dependsOn\":[],\"id\":\"I00000007\",\"type\":0,\"desc\":\"Attach SpinController to Box\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000007\",\"Succeeded\":true,\"Message\":\"[Reload] SpinController was added to Box.\",\"Results\":[{\"name\":\"ComponentType\",\"type\":\"string\",\"value\":\"SpinController\"}]}",
+      "ExecutedUtc": "2026-11-16T19:26:27.1181441Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_space\",\"parameters\":[{\"name\":\"SpaceName\",\"type\":\"String\",\"value\":\"ShootingRange\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000001\",\"type\":0,\"desc\":\"Create ShootingRange space\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000001\",\"Succeeded\":true,\"Message\":\"Entered ShootingRange space.\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-16T22:19:39.647311Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"save_space\",\"parameters\":[],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000002\",\"type\":0,\"desc\":\"\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000002\",\"Succeeded\":true,\"Message\":\"Space was saved!\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-16T22:21:58.0950818Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_object\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Camera\"},{\"name\":\"Position\",\"type\":\"Vector3\",\"value\":\"(0,2,-3)\"}],\"assets\":[{\"desc\":\"perspective camera\",\"type\":1,\"source\":\"perspective camera\"}],\"dependsOn\":[],\"id\":\"I00000004\",\"type\":0,\"desc\":\"perspective camera\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000004\",\"Succeeded\":true,\"Message\":\"Camera was created.\",\"Results\":[{\"name\":\"ObjectId\",\"type\":\"String\",\"value\":\"6706821c-acce-49d8-bdb5-6a06f2fde9ab\"}]}",
+      "ExecutedUtc": "2026-11-16T22:24:25.7999347Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_object\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Ground\"},{\"name\":\"Position\",\"type\":\"Vector3\",\"value\":\"(0,0,0)\"}],\"assets\":[{\"desc\":\"plane ground\",\"type\":1,\"source\":\"plane ground\"}],\"dependsOn\":[],\"id\":\"I00000005\",\"type\":0,\"desc\":\"plane ground\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000005\",\"Succeeded\":true,\"Message\":\"Ground was created.\",\"Results\":[{\"name\":\"ObjectId\",\"type\":\"String\",\"value\":\"1e0c7e5b-3ac4-42bb-9869-91054da897d1\"}]}",
+      "ExecutedUtc": "2026-11-16T22:24:26.1289274Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_object\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Sun\"},{\"name\":\"Position\",\"type\":\"Vector3\",\"value\":\"(0,0,0)\"}],\"assets\":[{\"desc\":\"directional light\",\"type\":1,\"source\":\"directional light\"}],\"dependsOn\":[],\"id\":\"I00000006\",\"type\":0,\"desc\":\"directional light\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000006\",\"Succeeded\":true,\"Message\":\"Sun was created.\",\"Results\":[{\"name\":\"ObjectId\",\"type\":\"String\",\"value\":\"abf1476a-1d61-46db-a7fe-142daa62d2d1\"}]}",
+      "ExecutedUtc": "2026-11-16T22:24:26.4501307Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"save_space\",\"parameters\":[],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000001\",\"type\":0,\"desc\":\"\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000001\",\"Succeeded\":true,\"Message\":\"Space was saved!\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-16T22:39:19.3088058Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_object\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"LeftPost\"},{\"name\":\"Position\",\"type\":\"Vector3\",\"value\":\"(-4,0,0)\"}],\"assets\":[{\"desc\":\"wall post\",\"type\":4,\"source\":\"Packages/Experiments/SwatProps.unitypackage,Prefabs/SwatProps/BaseWall_Post.prefab\"}],\"dependsOn\":[],\"id\":\"I00000003\",\"type\":0,\"desc\":\"wall post\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000003\",\"Succeeded\":true,\"Message\":\"LeftPost was created.\",\"Results\":[{\"name\":\"ObjectId\",\"type\":\"String\",\"value\":\"8b5aac68-a82e-4f48-a7b8-2e89995dbcbe\"}]}",
+      "ExecutedUtc": "2026-11-16T22:41:19.2056906Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_object\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Right Post\"},{\"name\":\"Position\",\"type\":\"Vector3\",\"value\":\"(4,0,0)\"}],\"assets\":[{\"desc\":\"wall post\",\"type\":4,\"source\":\"Packages/Experiments/SwatProps.unitypackage,Prefabs/SwatProps/BaseWall_Post.prefab\"}],\"dependsOn\":[],\"id\":\"I00000004\",\"type\":0,\"desc\":\"wall post\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000004\",\"Succeeded\":true,\"Message\":\"Right Post was created.\",\"Results\":[{\"name\":\"ObjectId\",\"type\":\"String\",\"value\":\"31a48cdf-0b75-4723-bfa0-bd90909789cd\"}]}",
+      "ExecutedUtc": "2026-11-16T22:41:19.9949674Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_object\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Wall1\"},{\"name\":\"Position\",\"type\":\"Vector3\",\"value\":\"(-4,0,0)\"}],\"assets\":[{\"desc\":\"wall\",\"type\":4,\"source\":\"Packages/Experiments/SwatProps.unitypackage,Prefabs/SwatProps/BaseWall.prefab\"}],\"dependsOn\":[],\"id\":\"I00000002\",\"type\":0,\"desc\":\"wall\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000002\",\"Succeeded\":true,\"Message\":\"Wall1 was created.\",\"Results\":[{\"name\":\"ObjectId\",\"type\":\"String\",\"value\":\"9f492184-ec42-4b7f-b51d-66de1b574839\"}]}",
+      "ExecutedUtc": "2026-11-16T22:59:07.2800107Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_object\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Wall2\"},{\"name\":\"Position\",\"type\":\"Vector3\",\"value\":\"(4,0,0)\"}],\"assets\":[{\"desc\":\"wall\",\"type\":4,\"source\":\"Packages/Experiments/SwatProps.unitypackage,Prefabs/SwatProps/BaseWall.prefab\"}],\"dependsOn\":[],\"id\":\"I00000003\",\"type\":0,\"desc\":\"wall\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000003\",\"Succeeded\":true,\"Message\":\"Wall2 was created.\",\"Results\":[{\"name\":\"ObjectId\",\"type\":\"String\",\"value\":\"c8c05514-3d54-4246-a1f5-29c76c82b403\"}]}",
+      "ExecutedUtc": "2026-11-16T22:59:08.06301Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_object\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Wall3\"},{\"name\":\"Position\",\"type\":\"Vector3\",\"value\":\"(-4,0,2)\"}],\"assets\":[{\"desc\":\"wall\",\"type\":4,\"source\":\"Packages/Experiments/SwatProps.unitypackage,Prefabs/SwatProps/BaseWall.prefab\"}],\"dependsOn\":[],\"id\":\"I00000004\",\"type\":0,\"desc\":\"wall\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000004\",\"Succeeded\":true,\"Message\":\"Wall3 was created.\",\"Results\":[{\"name\":\"ObjectId\",\"type\":\"String\",\"value\":\"371e50f5-1f70-4c61-b857-a010dbc825d6\"}]}",
+      "ExecutedUtc": "2026-11-16T22:59:08.8341362Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_object\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Wall4\"},{\"name\":\"Position\",\"type\":\"Vector3\",\"value\":\"(4,0,2)\"}],\"assets\":[{\"desc\":\"wall\",\"type\":4,\"source\":\"Packages/Experiments/SwatProps.unitypackage,Prefabs/SwatProps/BaseWall.prefab\"}],\"dependsOn\":[],\"id\":\"I00000005\",\"type\":0,\"desc\":\"wall\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000005\",\"Succeeded\":true,\"Message\":\"Wall4 was created.\",\"Results\":[{\"name\":\"ObjectId\",\"type\":\"String\",\"value\":\"303785eb-c57b-46c6-b55f-74e275bfb085\"}]}",
+      "ExecutedUtc": "2026-11-16T22:59:10.0767956Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"set_property\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Wall1\"},{\"name\":\"Property\",\"type\":\"String\",\"value\":\"Rotation\"},{\"name\":\"Value\",\"type\":\"Vector3\",\"value\":\"(0,90,0)\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000006\",\"type\":0,\"desc\":\"Set rotation for Wall1\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000006\",\"Succeeded\":true,\"Message\":\"Wall1 Transform.Rotation was set to (0,90,0)\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-16T22:59:10.7315563Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"set_property\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Wall2\"},{\"name\":\"Property\",\"type\":\"String\",\"value\":\"Rotation\"},{\"name\":\"Value\",\"type\":\"Vector3\",\"value\":\"(0,90,0)\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000007\",\"type\":0,\"desc\":\"Set rotation for Wall2\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000007\",\"Succeeded\":true,\"Message\":\"Wall2 Transform.Rotation was set to (0,90,0)\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-16T22:59:11.3687787Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"set_property\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Wall3\"},{\"name\":\"Property\",\"type\":\"String\",\"value\":\"Rotation\"},{\"name\":\"Value\",\"type\":\"Vector3\",\"value\":\"(0,90,0)\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000008\",\"type\":0,\"desc\":\"Set rotation for Wall3\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000008\",\"Succeeded\":true,\"Message\":\"Wall3 Transform.Rotation was set to (0,90,0)\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-16T22:59:11.9960672Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"set_property\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Wall4\"},{\"name\":\"Property\",\"type\":\"String\",\"value\":\"Rotation\"},{\"name\":\"Value\",\"type\":\"Vector3\",\"value\":\"(0,90,0)\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000009\",\"type\":0,\"desc\":\"Set rotation for Wall4\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000009\",\"Succeeded\":true,\"Message\":\"Wall4 Transform.Rotation was set to (0,90,0)\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-16T22:59:12.6337221Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_object\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Swat\"},{\"name\":\"Position\",\"type\":\"Vector3\",\"value\":\"(0,0,0)\"}],\"assets\":[{\"desc\":\"swat character\",\"type\":4,\"source\":\"Packages/Experiments/Swat_blue.unitypackage,Prefabs/SwatBlue/Swat.prefab\"}],\"dependsOn\":[],\"id\":\"I00000010\",\"type\":0,\"desc\":\"swat character\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000010\",\"Succeeded\":true,\"Message\":\"Swat was created.\",\"Results\":[{\"name\":\"ObjectId\",\"type\":\"String\",\"value\":\"dfc5495f-598c-4cc3-8313-bb7e3a1fbf14\"}]}",
+      "ExecutedUtc": "2026-11-16T23:12:45.4264158Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_object\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"BlockWall1\"},{\"name\":\"Position\",\"type\":\"Vector3\",\"value\":\"(-2.5,0,1)\"}],\"assets\":[{\"desc\":\"block wall\",\"type\":4,\"source\":\"Packages/Experiments/SwatProps.unitypackage,Prefabs/SwatProps/BlockWall.prefab\"}],\"dependsOn\":[],\"id\":\"I00000012\",\"type\":0,\"desc\":\"block wall\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000012\",\"Succeeded\":true,\"Message\":\"BlockWall1 was created.\",\"Results\":[{\"name\":\"ObjectId\",\"type\":\"String\",\"value\":\"65432bba-e48a-406b-8bc5-08a7a83a8624\"}]}",
+      "ExecutedUtc": "2026-11-16T23:19:07.7155917Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_object\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"BlockWall2\"},{\"name\":\"Position\",\"type\":\"Vector3\",\"value\":\"(0,0,1)\"}],\"assets\":[{\"desc\":\"block wall\",\"type\":4,\"source\":\"Packages/Experiments/SwatProps.unitypackage,Prefabs/SwatProps/BlockWall.prefab\"}],\"dependsOn\":[],\"id\":\"I00000013\",\"type\":0,\"desc\":\"block wall\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000013\",\"Succeeded\":true,\"Message\":\"BlockWall2 was created.\",\"Results\":[{\"name\":\"ObjectId\",\"type\":\"String\",\"value\":\"b948d618-3993-4eed-8af6-938007452149\"}]}",
+      "ExecutedUtc": "2026-11-16T23:19:08.4909008Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_object\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"BlockWall3\"},{\"name\":\"Position\",\"type\":\"Vector3\",\"value\":\"(2.5,0,1)\"}],\"assets\":[{\"desc\":\"block wall\",\"type\":4,\"source\":\"Packages/Experiments/SwatProps.unitypackage,Prefabs/SwatProps/BlockWall.prefab\"}],\"dependsOn\":[],\"id\":\"I00000014\",\"type\":0,\"desc\":\"block wall\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000014\",\"Succeeded\":true,\"Message\":\"BlockWall3 was created.\",\"Results\":[{\"name\":\"ObjectId\",\"type\":\"String\",\"value\":\"1ee07f76-e646-4c34-bf1e-3391472b169c\"}]}",
+      "ExecutedUtc": "2026-11-16T23:19:09.2747928Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"save_space\",\"parameters\":[],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000015\",\"type\":0,\"desc\":\"\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000015\",\"Succeeded\":true,\"Message\":\"Space was saved!\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-16T23:19:23.2085087Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_object\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Rifle\"},{\"name\":\"Position\",\"type\":\"Vector3\",\"value\":\"(0,0,0)\"}],\"assets\":[{\"desc\":\"M4 rifle\",\"type\":4,\"source\":\"Packages/Experiments/M4_Rifle.unitypackage,Prefabs/SwatGuns/M4_Rifle/M4_Rifle.prefab\"}],\"dependsOn\":[],\"id\":\"I00000016\",\"type\":0,\"desc\":\"M4 rifle\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000016\",\"Succeeded\":true,\"Message\":\"Rifle was created.\",\"Results\":[{\"name\":\"ObjectId\",\"type\":\"String\",\"value\":\"cc4cd88f-ab6e-4670-a28c-3c1399510254\"}]}",
+      "ExecutedUtc": "2026-11-16T23:21:17.8593972Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_object\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Bullet1\"},{\"name\":\"Position\",\"type\":\"Vector3\",\"value\":\"(-1,3,0)\"}],\"assets\":[{\"desc\":\"sphere\",\"type\":1,\"source\":\"sphere\"}],\"dependsOn\":[],\"id\":\"I00000018\",\"type\":0,\"desc\":\"sphere\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000018\",\"Succeeded\":true,\"Message\":\"Bullet1 was created.\",\"Results\":[{\"name\":\"ObjectId\",\"type\":\"String\",\"value\":\"e9c29e43-30a9-4d0b-80a2-8bdaf7c75c04\"}]}",
+      "ExecutedUtc": "2026-11-16T23:24:16.1177647Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_object\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Bullet2\"},{\"name\":\"Position\",\"type\":\"Vector3\",\"value\":\"(0,3,0)\"}],\"assets\":[{\"desc\":\"sphere\",\"type\":1,\"source\":\"sphere\"}],\"dependsOn\":[],\"id\":\"I00000019\",\"type\":0,\"desc\":\"sphere\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000019\",\"Succeeded\":true,\"Message\":\"Bullet2 was created.\",\"Results\":[{\"name\":\"ObjectId\",\"type\":\"String\",\"value\":\"cb49dea2-08de-45bb-8851-73f844c1b844\"}]}",
+      "ExecutedUtc": "2026-11-16T23:24:16.4518528Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"create_object\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Bullet3\"},{\"name\":\"Position\",\"type\":\"Vector3\",\"value\":\"(1,3,0)\"}],\"assets\":[{\"desc\":\"sphere\",\"type\":1,\"source\":\"sphere\"}],\"dependsOn\":[],\"id\":\"I00000020\",\"type\":0,\"desc\":\"sphere\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000020\",\"Succeeded\":true,\"Message\":\"Bullet3 was created.\",\"Results\":[{\"name\":\"ObjectId\",\"type\":\"String\",\"value\":\"e28c1a46-e739-4ae9-a613-d86ddea91aa7\"}]}",
+      "ExecutedUtc": "2026-11-16T23:24:16.9006003Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"attach_to\",\"parameters\":[{\"name\":\"Source\",\"type\":\"String\",\"value\":\"Camera\"},{\"name\":\"Target\",\"type\":\"String\",\"value\":\"Swat\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000001\",\"type\":0,\"desc\":\"Attach Camera to Swat\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000001\",\"Succeeded\":true,\"Message\":\"Camera was attached to Swat.\\nlocalPosition=(0.00, 2.00, -3.00);localRotation=(0.00, 0.00, 0.00);localScale=(1.00, 1.00, 1.00)\",\"Results\":[{\"name\":\"localPosition\",\"type\":\"float3\",\"value\":\"(0, 2, -3)\"},{\"name\":\"localRotation\",\"type\":\"float3\",\"value\":\"(0, 0, 0)\"},{\"name\":\"localScale\",\"type\":\"float3\",\"value\":\"(1, 1, 1)\"}]}",
+      "ExecutedUtc": "2026-11-16T23:51:37.7147059Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"set_property\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Camera\"},{\"name\":\"Property\",\"type\":\"String\",\"value\":\"localPosition\"},{\"name\":\"Value\",\"type\":\"Vector3\",\"value\":\"(0,3,-4)\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000003\",\"type\":0,\"desc\":\"set Camera's localPosition to (0,3,-4)\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000003\",\"Succeeded\":true,\"Message\":\"Camera Transform.localPosition was set to (0,3,-4)\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-16T23:55:02.9894767Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"set_property\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Camera\"},{\"name\":\"Property\",\"type\":\"String\",\"value\":\"localRotation\"},{\"name\":\"Value\",\"type\":\"Vector3\",\"value\":\"(10,0,0)\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000004\",\"type\":0,\"desc\":\"set Camera's localRotation to (10,0,0)\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000004\",\"Succeeded\":true,\"Message\":\"Camera Transform.localRotation was set to (10,0,0)\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-16T23:55:03.5331942Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"set_property\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Ground\"},{\"name\":\"Property\",\"type\":\"String\",\"value\":\"Scale\"},{\"name\":\"Value\",\"type\":\"Vector3\",\"value\":\"(5,1,10)\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000005\",\"type\":0,\"desc\":\"set Ground's Scale to (5,1,10)\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000005\",\"Succeeded\":true,\"Message\":\"Ground Transform.Scale was set to (5,1,10)\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-16T23:55:04.0669178Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"attach_to\",\"parameters\":[{\"name\":\"Source\",\"type\":\"String\",\"value\":\"Rifle\"},{\"name\":\"Target\",\"type\":\"String\",\"value\":\"Swat\"},{\"name\":\"Socket\",\"type\":\"String\",\"value\":\"GunSocket\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000001\",\"type\":0,\"desc\":\"Attach Rifle to Swat on the socket GunSocket\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000001\",\"Succeeded\":true,\"Message\":\"Rifle was attached to Swat at GunSocket.\\nlocalPosition=(0.00, 0.00, 0.00);localRotation=(0.00, 0.00, 0.00);localScale=(1.00, 1.00, 1.00)\",\"Results\":[{\"name\":\"localPosition\",\"type\":\"float3\",\"value\":\"(0, 0, 0)\"},{\"name\":\"localRotation\",\"type\":\"float3\",\"value\":\"(0, 0, 0)\"},{\"name\":\"localScale\",\"type\":\"float3\",\"value\":\"(1, 1, 1)\"}]}",
+      "ExecutedUtc": "2026-11-17T00:06:47.6846159Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"attach_to\",\"parameters\":[{\"name\":\"Source\",\"type\":\"String\",\"value\":\"Bullet 1\"},{\"name\":\"Target\",\"type\":\"String\",\"value\":\"M4_Rifle\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000002\",\"type\":0,\"desc\":\"Attach Bullet 1 to M4_Rifle\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000002\",\"Succeeded\":false,\"Message\":\"Couldn't find Bullet 1!\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-17T01:25:01.1880856Z",
+      "Succeeded": false
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"attach_to\",\"parameters\":[{\"name\":\"Source\",\"type\":\"String\",\"value\":\"Bullet 1\"},{\"name\":\"Target\",\"type\":\"String\",\"value\":\"M4_Rifle\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000009\",\"type\":0,\"desc\":\"Attach Bullet 1 to M4_Rifle\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000009\",\"Succeeded\":false,\"Message\":\"Couldn't find Bullet 1!\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-17T03:51:02.1581451Z",
+      "Succeeded": false
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"attach_to\",\"parameters\":[{\"name\":\"Source\",\"type\":\"String\",\"value\":\"Bullet1\"},{\"name\":\"Target\",\"type\":\"String\",\"value\":\"Rifle\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000002\",\"type\":0,\"desc\":\"Attach Bullet1 to Rifle\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000002\",\"Succeeded\":true,\"Message\":\"Bullet1 was attached to Rifle.\\nlocalPosition=(2.87, 0.31, -2.46);localRotation=(84.58, 90.00, 270.00);localScale=(1.54, 1.54, 1.54)\",\"Results\":[{\"name\":\"localPosition\",\"type\":\"float3\",\"value\":\"(2.871978, 0.3062417, -2.4575)\"},{\"name\":\"localRotation\",\"type\":\"float3\",\"value\":\"(84.58401, 90.00008, 270)\"},{\"name\":\"localScale\",\"type\":\"float3\",\"value\":\"(1.538461, 1.538461, 1.538461)\"}]}",
+      "ExecutedUtc": "2026-11-17T04:55:17.3242554Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"set_property\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Bullet1\"},{\"name\":\"Property\",\"type\":\"String\",\"value\":\"localPosition\"},{\"name\":\"Value\",\"type\":\"Vector3\",\"value\":\"(0,0,0)\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000003\",\"type\":0,\"desc\":\"Set local position of Bullet1 to (0,0,0)\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000003\",\"Succeeded\":true,\"Message\":\"Bullet1 Transform.localPosition was set to (0,0,0)\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-17T04:55:17.8562155Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"attach_to\",\"parameters\":[{\"name\":\"Source\",\"type\":\"String\",\"value\":\"Bullet2\"},{\"name\":\"Target\",\"type\":\"String\",\"value\":\"Rifle\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000004\",\"type\":0,\"desc\":\"Attach Bullet2 to Rifle\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000004\",\"Succeeded\":true,\"Message\":\"Bullet2 was attached to Rifle.\\nlocalPosition=(1.34, 0.16, -2.46);localRotation=(84.58, 90.00, 270.00);localScale=(1.54, 1.54, 1.54)\",\"Results\":[{\"name\":\"localPosition\",\"type\":\"float3\",\"value\":\"(1.340385, 0.1610304, -2.457499)\"},{\"name\":\"localRotation\",\"type\":\"float3\",\"value\":\"(84.58401, 90.00008, 270)\"},{\"name\":\"localScale\",\"type\":\"float3\",\"value\":\"(1.538461, 1.538461, 1.538461)\"}]}",
+      "ExecutedUtc": "2026-11-17T04:55:18.2852207Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"set_property\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Bullet2\"},{\"name\":\"Property\",\"type\":\"String\",\"value\":\"localPosition\"},{\"name\":\"Value\",\"type\":\"Vector3\",\"value\":\"(0,0,0)\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000005\",\"type\":0,\"desc\":\"Set local position of Bullet2 to (0,0,0)\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000005\",\"Succeeded\":true,\"Message\":\"Bullet2 Transform.localPosition was set to (0,0,0)\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-17T04:55:18.8124922Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"attach_to\",\"parameters\":[{\"name\":\"Source\",\"type\":\"String\",\"value\":\"Bullet3\"},{\"name\":\"Target\",\"type\":\"String\",\"value\":\"Rifle\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000006\",\"type\":0,\"desc\":\"Attach Bullet3 to Rifle\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000006\",\"Succeeded\":true,\"Message\":\"Bullet3 was attached to Rifle.\\nlocalPosition=(-0.19, 0.02, -2.46);localRotation=(84.58, 90.00, 270.00);localScale=(1.54, 1.54, 1.54)\",\"Results\":[{\"name\":\"localPosition\",\"type\":\"float3\",\"value\":\"(-0.1912086, 0.01581916, -2.457499)\"},{\"name\":\"localRotation\",\"type\":\"float3\",\"value\":\"(84.58401, 90.00008, 270)\"},{\"name\":\"localScale\",\"type\":\"float3\",\"value\":\"(1.538461, 1.538461, 1.538461)\"}]}",
+      "ExecutedUtc": "2026-11-17T04:55:19.3546453Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"set_property\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Bullet3\"},{\"name\":\"Property\",\"type\":\"String\",\"value\":\"localPosition\"},{\"name\":\"Value\",\"type\":\"Vector3\",\"value\":\"(0,0,0)\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000007\",\"type\":0,\"desc\":\"Set local position of Bullet3 to (0,0,0)\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000007\",\"Succeeded\":true,\"Message\":\"Bullet3 Transform.localPosition was set to (0,0,0)\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-17T04:55:19.7856598Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"set_property\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Bullet1\"},{\"name\":\"Property\",\"type\":\"String\",\"value\":\"LocalPosition\"},{\"name\":\"Value\",\"type\":\"Vector3\",\"value\":\"(0,0,0)\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000018\",\"type\":0,\"desc\":\"Set Bullet1 local position and scale\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000018\",\"Succeeded\":true,\"Message\":\"Bullet1 Transform.LocalPosition was set to (0,0,0)\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-17T05:01:48.7846759Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"set_property\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Bullet1\"},{\"name\":\"Property\",\"type\":\"String\",\"value\":\"LocalScale\"},{\"name\":\"Value\",\"type\":\"Vector3\",\"value\":\"(0.15,0.15,0.15)\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000019\",\"type\":0,\"desc\":\"Set Bullet1 local scale\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000019\",\"Succeeded\":true,\"Message\":\"Bullet1 Transform.LocalScale was set to (0.15,0.15,0.15)\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-17T05:01:49.3362341Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"set_property\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Bullet2\"},{\"name\":\"Property\",\"type\":\"String\",\"value\":\"LocalPosition\"},{\"name\":\"Value\",\"type\":\"Vector3\",\"value\":\"(0,0,0)\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000020\",\"type\":0,\"desc\":\"Set Bullet2 local position and scale\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000020\",\"Succeeded\":true,\"Message\":\"Bullet2 Transform.LocalPosition was set to (0,0,0)\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-17T05:01:49.8774427Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"set_property\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Bullet2\"},{\"name\":\"Property\",\"type\":\"String\",\"value\":\"LocalScale\"},{\"name\":\"Value\",\"type\":\"Vector3\",\"value\":\"(0.15,0.15,0.15)\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000021\",\"type\":0,\"desc\":\"Set Bullet2 local scale\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000021\",\"Succeeded\":true,\"Message\":\"Bullet2 Transform.LocalScale was set to (0.15,0.15,0.15)\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-17T05:01:50.4239569Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"set_property\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Bullet3\"},{\"name\":\"Property\",\"type\":\"String\",\"value\":\"LocalPosition\"},{\"name\":\"Value\",\"type\":\"Vector3\",\"value\":\"(0,0,0)\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000022\",\"type\":0,\"desc\":\"Set Bullet3 local position and scale\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000022\",\"Succeeded\":true,\"Message\":\"Bullet3 Transform.LocalPosition was set to (0,0,0)\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-17T05:01:50.9811023Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"set_property\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Bullet3\"},{\"name\":\"Property\",\"type\":\"String\",\"value\":\"LocalScale\"},{\"name\":\"Value\",\"type\":\"Vector3\",\"value\":\"(0.15,0.15,0.15)\"}],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000023\",\"type\":0,\"desc\":\"Set Bullet3 local scale\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000023\",\"Succeeded\":true,\"Message\":\"Bullet3 Transform.LocalScale was set to (0.15,0.15,0.15)\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-17T05:01:51.6350499Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"add_component\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Swat\"}],\"assets\":[{\"desc\":\"swat controller script\",\"type\":4,\"source\":\"Scripts/Experiments/PlayerSwatController.cs,Scripts/Experiments/RifleController.cs\"}],\"dependsOn\":[],\"id\":\"I00000024\",\"type\":0,\"desc\":\"swat controller script\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000024\",\"Succeeded\":true,\"Message\":\"[Reload] PlayerSwatController was added to Swat.\",\"Results\":[{\"name\":\"ComponentType\",\"type\":\"string\",\"value\":\"PlayerSwatController\"}]}",
+      "ExecutedUtc": "2026-11-17T05:03:29.5232799Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"add_component\",\"parameters\":[{\"name\":\"Name\",\"type\":\"String\",\"value\":\"Rifle\"}],\"assets\":[{\"desc\":\"rifle controller script\",\"type\":4,\"source\":\"Scripts/Experiments/RifleController.cs\"}],\"dependsOn\":[],\"id\":\"I00000025\",\"type\":0,\"desc\":\"rifle controller script\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000025\",\"Succeeded\":true,\"Message\":\"[Reload] RifleController was added to Rifle.\",\"Results\":[{\"name\":\"ComponentType\",\"type\":\"string\",\"value\":\"RifleController\"}]}",
+      "ExecutedUtc": "2026-11-17T05:04:07.2397366Z",
+      "Succeeded": true
+    },
+    {
+      "InstructionJson": "{\"state\":2,\"action\":\"save_space\",\"parameters\":[],\"assets\":[],\"dependsOn\":[],\"id\":\"I00000026\",\"type\":0,\"desc\":\"\"}",
+      "ResponseJson": "{\"InstructionId\":\"I00000026\",\"Succeeded\":true,\"Message\":\"Space was saved!\",\"Results\":null}",
+      "ExecutedUtc": "2026-11-17T05:04:16.4125914Z",
+      "Succeeded": true
+    }
+  ]
+}
