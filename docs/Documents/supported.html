@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supported Action Commands &middot; T2G Assistant Documentation</title>
+<link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../index.html">T2G Assistant Documentation</a><span class="sep">/</span>Supported Action Commands
+  </nav>
+
+  <article>
+    <p class="eyebrow">Reference</p>
+    <h1>Supported Action Commands</h1>
+    <p class="doc-meta">Commands exposed by the T2G Assistant</p>
+
+    <p>
+      The assistant supports the action commands below. Each is identified by its constant in
+      <code>T2G.Actions</code> and is grouped here by the scope it operates on.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <caption>Action commands and their parameters</caption>
+        <thead>
+          <tr>
+            <th scope="col">Command</th>
+            <th scope="col">Parameters</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group"><th colspan="2" scope="colgroup">Project commands</th></tr>
+          <tr><td><code>T2G.Actions.create_project</code></td><td><code>Path</code>, <code>ProjectName</code></td></tr>
+          <tr><td><code>T2G.Actions.init_project</code></td><td><code>Path</code>, <code>ProjectName</code></td></tr>
+          <tr><td><code>T2G.Actions.open_project</code></td><td><code>Path</code>, <code>ProjectName</code></td></tr>
+
+          <tr class="group"><th colspan="2" scope="colgroup">Chat UI commands</th></tr>
+          <tr><td><code>T2G.Actions.clear</code></td><td>&mdash;</td></tr>
+          <tr><td><code>T2G.Actions.connect</code></td><td>&mdash;</td></tr>
+          <tr><td><code>T2G.Actions.disconnect</code></td><td>&mdash;</td></tr>
+
+          <tr class="group"><th colspan="2" scope="colgroup">Space commands</th></tr>
+          <tr><td><code>T2G.Actions.create_space</code></td><td><code>SpaceName</code></td></tr>
+          <tr><td><code>T2G.Actions.goto_space</code></td><td><code>SpaceName</code></td></tr>
+          <tr><td><code>T2G.Actions.save_space</code></td><td>&mdash;</td></tr>
+          <tr><td><code>T2G.Actions.rename_space</code></td><td><code>SpaceName</code></td></tr>
+
+          <tr class="group"><th colspan="2" scope="colgroup">Game object commands</th></tr>
+          <tr><td><code>T2G.Actions.create_object</code></td><td><code>Name</code></td></tr>
+          <tr><td><code>T2G.Actions.delete_object</code></td><td><code>Name</code></td></tr>
+          <tr><td><code>T2G.Actions.select_object</code></td><td><code>Name</code></td></tr>
+
+          <tr class="group"><th colspan="2" scope="colgroup">Game object component commands</th></tr>
+          <tr><td><code>T2G.Actions.add_component</code></td><td><code>Name</code></td></tr>
+          <tr><td><code>T2G.Actions.remove_component</code></td><td><code>Name</code>, <code>ComponentType</code></td></tr>
+          <tr><td><code>T2G.Actions.set_property</code></td><td><code>Name</code>, <code>Property</code>, <code>Value</code></td></tr>
+          <tr><td><code>T2G.Actions.call_method</code></td><td><code>Name</code>, <code>Method</code></td></tr>
+
+          <tr class="group"><th colspan="2" scope="colgroup">Game object relationship commands</th></tr>
+          <tr><td><code>T2G.Actions.attach_to</code></td><td><code>Source</code>, <code>Target</code></td></tr>
+          <tr><td><code>T2G.Actions.detach_from</code></td><td><code>Name</code></td></tr>
+
+          <tr class="group"><th colspan="2" scope="colgroup">Composite commands</th></tr>
+          <tr><td><code>T2G.Actions.place_on</code></td><td><code>Name</code></td></tr>
+
+          <tr class="group"><th colspan="2" scope="colgroup">Generating game from GameDesc commands</th></tr>
+          <tr><td><code>T2G.Actions.create_from</code></td><td><code>GameDesc</code>, <code>Spaces</code></td></tr>
+
+          <tr class="group"><th colspan="2" scope="colgroup">Composite demo commands</th></tr>
+          <tr><td><code>T2G.Actions.import_assets</code></td><td><code>Path</code>, <code>ProjectName</code></td></tr>
+          <tr><td><code>T2G.Actions.set_relationship</code></td><td><code>Source</code>, <code>Target</code>, <code>Type</code>, <code>Slot</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="experiments.html">Experiments</a> &mdash; where several of these commands are used.</li>
+      <li><a href="quick-start.html">Quick Start</a> &mdash; the SpinBox walkthrough.</li>
+    </ul>
+  </article>
+
+  <footer class="page-footer">
+    <p><a href="../index.html">&larr; Back to documentation index</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
