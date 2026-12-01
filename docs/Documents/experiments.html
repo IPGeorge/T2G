@@ -52,7 +52,7 @@
              width="330" height="180" loading="lazy">
       </div>
       <figcaption>
-        <strong>Fig. 3.</strong> The generated SpinBox scene in Unity after execution, showing the object
+        <strong>Fig. 1.</strong> The generated SpinBox scene in Unity after execution, showing the object
         hierarchy and the <code>SpinController</code> component attached to <code>Box</code> with a
         rotation speed of 90.
       </figcaption>
@@ -86,11 +86,11 @@
       T2G Execution, which imported the corresponding Unity packages and instantiated the selected
       prefabs.
     </p>
-    <p>Table III summarizes the two resource bindings and their execution results.</p>
+    <p>Table I summarizes the two resource bindings and their execution results.</p>
 
     <div class="table-wrap">
       <table>
-        <caption>Table III. Resource substitution results</caption>
+        <caption>Table I. Resource substitution results</caption>
         <thead>
           <tr>
             <th scope="col">Semantic description</th>
@@ -115,7 +115,7 @@
 
     <p>
       All six instructions were executed successfully, producing three black and three blue SWAT
-      characters, as shown in Fig. 4. Both resource variants were instantiated using the same Resolution
+      characters, as shown in Fig. 2. Both resource variants were instantiated using the same Resolution
       and T2G Execution implementations without modification.
     </p>
 
@@ -125,7 +125,7 @@
              width="300" height="143" loading="lazy">
       </div>
       <figcaption>
-        <strong>Fig. 4.</strong> Six SWAT characters instantiated through T2G resource resolution using the
+        <strong>Fig. 2.</strong> Six SWAT characters instantiated through T2G resource resolution using the
         same semantic description, showing three blue and three black variants selected from different
         asset references.
       </figcaption>
@@ -150,9 +150,9 @@
     </p>
     <p>
       The ShootingRange space contains a controllable SWAT character, a camera, a rifle, and construction
-      objects (Fig. 5). These attributes live in GameDesc alongside object names, components, properties,
+      objects (Fig. 3). These attributes live in GameDesc alongside object names, components, properties,
       and structural relationships: a role identifies an object&rsquo;s principal semantic function, while
-      tags describe additional characteristics (Table IV).
+      tags describe additional characteristics (Table II).
     </p>
 
     <figure class="figure">
@@ -161,14 +161,14 @@
              width="300" height="155" loading="lazy">
       </div>
       <figcaption>
-        <strong>Fig. 5.</strong> ShootingRange scene in Unity and its object hierarchy, showing the SWAT
+        <strong>Fig. 3.</strong> ShootingRange scene in Unity and its object hierarchy, showing the SWAT
         character, attached camera and rifle, bullets, walls, posts, and block walls.
       </figcaption>
     </figure>
 
     <div class="table-wrap">
       <table>
-        <caption>Table IV. Semantic roles and tags assigned to ShootingRange objects</caption>
+        <caption>Table II. Semantic roles and tags assigned to ShootingRange objects</caption>
         <thead>
           <tr>
             <th scope="col">Object</th>
@@ -202,14 +202,14 @@
 
     <h3>Retrieval and modification tasks</h3>
     <p>
-      Ten tasks cover the three categories (Table V). Retrieval succeeds when all expected objects are
+      Ten tasks cover the three categories (Table III). Retrieval succeeds when all expected objects are
       identified and no unintended ones are included; modification succeeds when changes apply only to the
       expected objects.
     </p>
 
     <div class="table-wrap">
       <table>
-        <caption>Table V. Structural and semantic state retrieval and modification tasks</caption>
+        <caption>Table III. Structural and semantic state retrieval and modification tasks</caption>
         <thead>
           <tr>
             <th scope="col">ID</th>
@@ -292,7 +292,7 @@
     <p>
       With GameDesc context, T2G identified the Swat&ndash;Rifle attachment, retrieved BlockWall1 and
       BlockWall3 from their roles and tags, and applied the requested scale changes. Without it, T2G
-      produced instructions referencing nonexistent objects, which validation rejected (Fig. 6).
+      produced instructions referencing nonexistent objects, which validation rejected (Fig. 4).
     </p>
 
     <figure class="figure">
@@ -301,7 +301,7 @@
              width="300" height="108" loading="lazy">
       </div>
       <figcaption>
-        <strong>Fig. 6.</strong> Comparison of T2G responses to structural retrieval, semantic retrieval,
+        <strong>Fig. 4.</strong> Comparison of T2G responses to structural retrieval, semantic retrieval,
         and state-dependent modification requests: (a) with persistent GameDesc context and (b) without
         GameDesc context.
       </figcaption>
@@ -311,7 +311,7 @@
     <p>
       Claude with Unity MCP retrieved structure by inspecting the scene, but could not complete
       compositional semantic retrieval or state-dependent modification, because the required attribute
-      combinations were unavailable through native tagging (Fig. 7).
+      combinations were unavailable through native tagging (Fig. 5).
     </p>
 
     <figure class="figure">
@@ -320,15 +320,15 @@
              width="300" height="120" loading="lazy">
       </div>
       <figcaption>
-        <strong>Fig. 7.</strong> Responses from Claude with Unity MCP to the same requests presented in
-        Fig. 6: (a) structural relationship retrieval, (b) compositional semantic retrieval, and
+        <strong>Fig. 5.</strong> Responses from Claude with Unity MCP to the same requests presented in
+        Fig. 4: (a) structural relationship retrieval, (b) compositional semantic retrieval, and
         (c) state-dependent modification.
       </figcaption>
     </figure>
 
     <div class="table-wrap">
       <table>
-        <caption>Table VI. Comparative results of structural and semantic state retrieval and modification</caption>
+        <caption>Table IV. Comparative results of structural and semantic state retrieval and modification</caption>
         <thead>
           <tr>
             <th scope="col">Test</th>
@@ -357,7 +357,7 @@
     </p>
 
     <p>
-      T2G passed all ten tasks in both session conditions; Claude with Unity MCP passed five (Table VI).
+      T2G passed all ten tasks in both session conditions; Claude with Unity MCP passed five (Table IV).
       The gap traces to the single-tag limitation, reflecting the underlying representation rather than
       LLM reasoning.
     </p>
@@ -367,12 +367,12 @@
       Both systems retained context in an active session, even with Unity disconnected. In a new session
       with Unity connected, Claude recovered structure through engine inspection; with neither history nor
       connectivity it could not, while T2G continued to retrieve structure and semantics from GameDesc
-      (Table VII).
+      (Table V).
     </p>
 
     <div class="table-wrap">
       <table>
-        <caption>Table VII. Game context access under different session and engine conditions</caption>
+        <caption>Table V. Game context access under different session and engine conditions</caption>
         <thead>
           <tr>
             <th scope="col">Test condition</th>
