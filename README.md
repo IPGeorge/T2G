@@ -36,6 +36,6 @@ This repository contains the T2G prototype application, Unity project, and suppo
 | `/docs` | Documentation site (open `docs/index.html` or browse the published site), demo videos, etc. |
 | `README.md` | This documentation file. |
 
-## T2G Assistant Documentation: https://ipgeorge.github.io/T2G/index.html
+## T2G Assistant Documentation: https://anonymous.4open.science/w/T2G-8CB2/docs/index.html
 
 
